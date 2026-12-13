@@ -1,11 +1,14 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const {routes,camp,normalize,next,attempt}=Expedition;
 const canvas=$('scene');
 let renderer;
 try { renderer=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false}); }
 catch { $('error').hidden=false;$('error').textContent='当前浏览器没有可用的 WebGL 2。请试试更新后的 Chrome 或 Edge。';$('enter').disabled=true;return; }
-let low=innerWidth<720, ratio=low?.9:1.15;
+const low=matchMedia('(pointer: coarse)').matches||innerWidth<720;
+let ratio=low?.9:1.15,quality='auto';
+try{const q=localStorage.getItem('polar-quality');if(['auto','low','high'].includes(q))quality=q;}catch{}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,ratio));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -16,7 +19,7 @@ scene.add(new THREE.HemisphereLight(0xb2dfff,0x334d51,2.05));
 const moonlight=new THREE.DirectionalLight(0xcce4ff,2.35);
 moonlight.position.set(144,110,-240);scene.add(moonlight);
 const rim=new THREE.DirectionalLight(0x48e4df,1.08);rim.position.set(-120,35,65);scene.add(rim);
-const time={value:0};
+const time={value:0}, detailLevel={value:1};
 const vert=`
 varying vec3 w;
 void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
@@ -65,7 +68,11 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(980,32,18),new THREE.ShaderM
 sky.frustumCulled=false;sky.renderOrder=-100;scene.add(sky);
 function rng(seed){return()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296}
 const rand=rng(12013);
-const height=(x,z)=>-.2+.27*Math.sin(x*.052)*Math.cos(z*.034)+.12*Math.sin((x+z)*.078);
+const height=(x,z)=>{
+ const cross=(x+112)*.029,along=(z+143)*.009;
+ const ridge=6.9*Math.exp(-cross*cross-along*along)*(1+.19*Math.cos(z*.09));
+ return -.2+.27*Math.sin(x*.052)*Math.cos(z*.034)+.12*Math.sin((x+z)*.078)+ridge;
+};
 const lakeGeo=new THREE.PlaneGeometry(1200,1200,84,84);
 lakeGeo.rotateX(-Math.PI/2);
 for(let i=0;i<lakeGeo.attributes.position.count;i++){
@@ -92,8 +99,8 @@ function makeCrackMap(){
  return result;
 }
 const ice=new THREE.Mesh(lakeGeo,new THREE.ShaderMaterial({
- uniforms:{t:time,cracks:{value:makeCrackMap()},carPos:{value:new THREE.Vector3()},heading:{value:new THREE.Vector2(0,-1)},scanCenter:{value:new THREE.Vector2()},scanTime:{value:99}},vertexShader:vert,fragmentShader:`
- varying vec3 w;uniform vec3 carPos;uniform vec2 heading,scanCenter;uniform float t,scanTime;uniform sampler2D cracks;${noise}
+ uniforms:{t:time,quality:detailLevel,cracks:{value:makeCrackMap()},carPos:{value:new THREE.Vector3()},heading:{value:new THREE.Vector2(0,-1)},scanCenter:{value:new THREE.Vector2()},scanTime:{value:99}},vertexShader:vert,fragmentShader:`
+ varying vec3 w;uniform vec3 carPos;uniform vec2 heading,scanCenter;uniform float t,scanTime,quality;uniform sampler2D cracks;${noise}
  void main(){
  vec2 p=w.xz;float dist=length(w-cameraPosition);
  float slow=n(p*.042),detail=n(p*.31),fine=n(p*2.);
@@ -114,6 +121,15 @@ const ice=new THREE.Mesh(lakeGeo,new THREE.ShaderMaterial({
  c+=vec3(.033,.26,.205)*veil*(.34+.66*detail)*sheen;
  vec2 rel=p-carPos.xz;float len=max(length(rel),.001);float beam=smoothstep(.83,.994,dot(rel/len,heading))*(1.-smoothstep(5.,41.,len));
  c+=beam*vec3(.52,.53,.41)*.46;
+ vec2 camp=p-vec2(19.,9.);
+ float amber=exp(-dot(camp*vec2(.6,1.),camp*vec2(.6,1.))*.007);
+ c+=amber*vec3(.41,.19,.059)*(1.-frost*.44);
+ if(quality>.5&&dist<135.){
+  float scuff=n(p*vec2(.15,1.8)+detail*.5);
+  float grain=smoothstep(.55,.87,scuff)*(.32+.68*frost);
+  c+=vec3(.16,.27,.34)*grain*(1.-smoothstep(34.,135.,dist));
+  c+=vec3(.07,.18,.24)*fissure*sheen*(1.-smoothstep(24.,108.,dist));
+ }
  float shadow=(1.-smoothstep(.5,2.65,length(rel*vec2(1.,.64))))*.67;c*=1.-shadow;
  float pulse=exp(-abs(distance(p,scanCenter)-scanTime*30.)*.65)*(1.-clamp(scanTime/1.2,0.,1.));
  c+=pulse*vec3(.11,.76,.60);
@@ -261,16 +277,54 @@ for(const sign of [-1,1]){
 }
 const spare=new THREE.Mesh(new THREE.CylinderGeometry(.51,.51,.32,14),rubber);spare.rotation.x=Math.PI/2;spare.position.set(0,1.53,2.15);car.add(spare);
 const spareHub=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.35,10),dark);spareHub.rotation.x=Math.PI/2;spareHub.position.copy(spare.position);car.add(spareHub);
-const masts=[{id:'rift',name:'裂冰站',x:-34,z:-66},{id:'blue',name:'蓝晶站',x:64,z:-151},{id:'horizon',name:'远穹站',x:4,z:-237}];
-for(const b of masts){
+// Warm expedition camp, outside the spawn corridor.
+const depot=new THREE.Group();depot.position.set(21,height(21,11),11);scene.add(depot);
+const wall=new THREE.MeshStandardMaterial({color:0x334e60,metalness:.24,roughness:.66});
+const snowcap=new THREE.MeshStandardMaterial({color:0xc7dfe9,roughness:.86});
+const warm=new THREE.MeshBasicMaterial({color:0xffca76});
+const darkGlass=new THREE.MeshStandardMaterial({color:0x553b30,emissive:0x8d4018,emissiveIntensity:.48,roughness:.42});
+for(const [x,z,sx,sz] of [[0,0,12,7],[10,-6,7,5]]){
+ box(depot,dark,x,.33,z,sx+.8,.68,sz+.75);
+ box(depot,wall,x,2.13,z,sx,3.5,sz);
+ box(depot,snowcap,x,4.02,z,sx+.55,.32,sz+.52);
+ box(depot,accents,x,3.45,z-sz*.502,sx,.12,.10);
+ for(const wx of [-.29,0,.29]){
+  box(depot,dark,x+sx*wx,2.37,z-sz*.506,1.64,1.21,.12);
+  box(depot,warm,x+sx*wx,2.37,z-sz*.518,1.45,1.02,.06);
+  box(depot,darkGlass,x+sx*wx,2.37,z-sz*.526,.075,1.03,.04);
+ }
+ box(depot,dark,x+sx*.46,4.64,z+.9,.36,1.28,.42);
+ obstacles.push({x:21+x,z:11+z,r:Math.max(sx,sz)*.48});
+}
+box(depot,steel,0,6,0,.22,4.1,.24);box(depot,warm,0,8.03,0,.45,.26,.44);
+const guide=new THREE.Group();scene.add(guide);const guideGlow=new THREE.MeshBasicMaterial({color:0xffba57});
+for(const [x,z] of [[-14,-13],[-31,-30],[-47,-49],[-71,-74],[-82,-93],[-95,-110],[-104,-148],[-110,-176]]){
+ const y=height(x,z);box(guide,dark,x,y+.53,z,.11,1.1,.11);box(guide,guideGlow,x,y+1.04,z,.35,.26,.16);
+}
+const visualStops={};
+for(const [routeId,route] of Object.entries(routes))for(const b of route.stops){
+ if(b.id==='camp')continue;
  const g=new THREE.Group();g.position.set(b.x,height(b.x,b.z),b.z);scene.add(g);
- box(g,dark,0,.19,0,5.4,.54,4.5);
- box(g,steel,0,1.04,0,1.62,1.3,1.62);box(g,dark,0,3.52,0,.25,4.1,.25);
- b.light=new THREE.MeshBasicMaterial({color:0x7effdb});box(g,b.light,0,5.55,0,.78,.44,.78);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.055,5,34),new THREE.MeshBasicMaterial({color:0x83f6d9,transparent:true,opacity:.72}));
+ const isCrate=routeId==='rescue', color=routeId==='ridge'?0xffba57:isCrate?0x79acff:0x7effdb;
+ const light=new THREE.MeshBasicMaterial({color});
+ box(g,dark,0,.19,0,5.4,.39,4.5);
+ if(isCrate){
+  box(g,wall,0,.86,0,2.52,1.35,1.85);
+  for(const off of [-.85,.85])box(g,steel,off,1.56,0,.23,.14,1.91);
+  box(g,light,0,1.59,0,.48,.13,1.03);box(g,light,0,2.18,0,.22,1.1,.22);
+ }else{
+  box(g,steel,0,1.04,0,1.62,1.3,1.62);box(g,dark,0,3.52,0,.25,4.1,.25);
+  box(g,light,0,5.55,0,.78,.44,.78);
+  if(routeId==='ridge'){
+   const dish=new THREE.Mesh(new THREE.ConeGeometry(1.05,.46,8,1,true),steel);
+   dish.position.set(0,5.5,0);dish.rotation.z=.92;g.add(dish);
+  }
+ }
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.055,5,28),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.72}));
  ring.rotation.x=-Math.PI/2;ring.position.y=.57;g.add(ring);
- const beam=new THREE.Mesh(new THREE.CylinderGeometry(.17,.56,22,8,1,true),new THREE.MeshBasicMaterial({color:0x40eec7,transparent:true,opacity:.15,blending:THREE.AdditiveBlending,depthWrite:false}));beam.position.y=15.2;g.add(beam);
- b.ring=ring;b.beam=beam;b.g=g;b.done=false;
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.17,.56,16,7,1,true),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.14,blending:THREE.AdditiveBlending,depthWrite:false}));
+ beam.position.y=10.6;g.add(beam);
+ visualStops[b.id]={g,light,ring,beam,color,routeId};
 }
 const flakes=low?270:510,points=new Float32Array(flakes*3);
 for(let i=0;i<flakes;i++){points[i*3]=(rand()-.5)*116;points[i*3+1]=rand()*43;points[i*3+2]=(rand()-.5)*116;}
@@ -278,31 +332,49 @@ const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THR
 const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xb8e5f4,size:.20,opacity:.46,transparent:true,depthWrite:false}));
 snow.frustumCulled=false;scene.add(snow);
 
-let driving=false, speed=0, yaw=.46, mode=0, scanned=0, scanAge=99, running=true;
+let driving=false, speed=0, yaw=.46, mode=0, scanAge=99, running=true;
 let camInit=true, elapsed=0, sim=0,last=performance.now(), lastHud=0, frameEMA=.034, perfAge=0, toastTimer=0, flashTimer=0;
-const saveKey='polar-night-drive/v1';
-function readSave(){
- try{
-  const raw=JSON.parse(localStorage.getItem(saveKey)||'{}')||{};
-  const ids=Array.isArray(raw.ids)?masts.filter(b=>raw.ids.includes(b.id)).map(b=>b.id):[];
-  const duration=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<1e7?n:0;
-  return {ids,seconds:duration(raw.seconds),best:duration(raw.best)};
- }catch{return {ids:[],seconds:0,best:0};}
-}
-const restored=readSave();
-let missionSeconds=restored.seconds,best=restored.best,saveAge=0;
+const saveKey='polar-night-drive/v2';
+let profile={};
+try{
+ const x=JSON.parse(localStorage.getItem(saveKey)||'{}');
+ if(x&&typeof x==='object'&&!Array.isArray(x))profile=x;
+ if(!profile.classic)profile.classic=JSON.parse(localStorage.getItem('polar-night-drive/v1')||'{}');
+}catch{}
+let activeId=Object.hasOwn(routes,profile.selected)?profile.selected:'classic';
+let activeRoute=routes[activeId], state=normalize(activeRoute,profile[activeId]),saveAge=0;
 function storeSave(){
- try{localStorage.setItem(saveKey,JSON.stringify({ids:masts.filter(b=>b.done).map(b=>b.id),seconds:missionSeconds,best}));}catch{}
+ const pose={x:car.position.x,z:car.position.z,yaw};
+ profile[activeId]={...state,pose};profile.selected=activeId;
+ try{localStorage.setItem(saveKey,JSON.stringify(profile));}catch{}
 }
-function applyBeacon(b,done){
- b.done=done;b.light.color.set(done?0xc6e9ff:0x7effdb);b.beam.visible=!done;b.ring.material.opacity=done?.28:.72;
- if(done)b.ring.scale.setScalar(1);
+function updateStopVisuals(){
+ for(const [id,m] of Object.entries(visualStops)){
+  const done=state.ids.includes(id);
+  m.g.visible=m.routeId===activeId;m.beam.visible=!done;
+  m.light.color.set(done?0xc6e9ff:m.color);m.ring.material.opacity=done?.28:.72;
+  if(done)m.ring.scale.setScalar(1);
+ }
+ guide.visible=activeId==='ridge';
 }
-for(const b of masts)applyBeacon(b,restored.ids.includes(b.id));
-scanned=restored.ids.length;
-if(scanned){
- $('enter-label').textContent=scanned===3?'继续自由驾驶':'继续勘探';
- $('save-note').textContent='本机进度：'+scanned+' / '+masts.length+' 座信标';
+function setPosition(x,z,a){
+ speed=0;yaw=a;car.position.set(x,height(x,z),z);camInit=true;
+}
+function restorePosition(){
+ const p=state.pose;
+ if(p&&!obstacles.some(o=>Math.hypot(o.x-p.x,o.z-p.z)<o.r))setPosition(p.x,p.z,p.yaw);
+ else setPosition(camp.x,camp.z,.46);
+}
+function updateMenu(){
+ for(const b of document.querySelectorAll('[data-route]'))b.setAttribute('aria-pressed',String(b.dataset.route===activeId));
+ $('route-note').textContent=activeRoute.intro;
+ $('enter-label').textContent=state.ids.length===activeRoute.stops.length?'继续自由驾驶':state.ids.length?'继续任务':'出发';
+ $('save-note').textContent=state.ids.length?'本机进度：'+state.ids.length+' / '+activeRoute.stops.length:'';
+}
+function selectRoute(id){
+ if(driving||!Object.hasOwn(routes,id)||id===activeId)return;
+ storeSave();activeId=id;activeRoute=routes[id];state=normalize(activeRoute,profile[id]);saveAge=0;
+ restorePosition();updateStopVisuals();updateMenu();rebuildMap();storeSave();
 }
 function clockStr(t){
  const sec=Math.floor(t);
@@ -311,9 +383,19 @@ function clockStr(t){
 let audio, osc, tone, master, muted=false;
 const aim=new THREE.Vector3(), dest=new THREE.Vector3(), cf=new THREE.Vector3(), follow=new THREE.Vector3();
 const keys=Object.create(null), pointer=new Map(), keymap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
-car.position.set(7,height(7,17),17);
+restorePosition();updateStopVisuals();updateMenu();
+for(const b of document.querySelectorAll('[data-route]'))b.addEventListener('click',()=>selectRoute(b.dataset.route));
 function resize(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth/innerHeight<.75?65:53;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);}
 addEventListener('resize',resize);resize();
+function qualityRefresh(){
+ ratio=quality==='low'?.72:quality==='high'?1.26:(low?.9:1.15);
+ detailLevel.value=quality==='low'?0:1;
+ snowGeo.setDrawRange(0,quality==='low'?Math.floor(flakes*.50):flakes);
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,ratio));resize();
+ $('quality').textContent='画质：'+({auto:'自动',low:'流畅',high:'精细'}[quality]);
+}
+$('quality').addEventListener('click',()=>{quality=({auto:'low',low:'high',high:'auto'}[quality]);try{localStorage.setItem('polar-quality',quality);}catch{}qualityRefresh();});
+qualityRefresh();
 function message(txt){$('toast').textContent=txt;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2300);}
 function active(key){return !!keys[key]||[...pointer.values()].some(b=>b.dataset.key===key)}
 function release(event){const b=pointer.get(event.pointerId);pointer.delete(event.pointerId);if(b&&!Array.from(pointer.values()).includes(b))b.classList.remove('down')}
@@ -336,47 +418,73 @@ function beep(){
  if(!audio||muted||!master)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(380,t);o.frequency.exponentialRampToValueAtTime(870,t+.18);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.27);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.28);}catch{}
 }
 $('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent=muted?'开声音':'静音';$('mute').setAttribute('aria-pressed',String(muted));setVolume();});
-function getTarget(){return masts.filter(b=>!b.done).sort((a,b)=>dist(a)-dist(b))[0]}
+function getTarget(){return next(activeRoute,state.ids,car.position.x,car.position.z)}
 function dist(b){return Math.hypot(b.x-car.position.x,b.z-car.position.z);}
+function actionLabel(b){return b?.id==='camp'?'交付':activeRoute.verb;}
 function scan(){
  if(!driving)return;
- const b=getTarget();
- if(!b){message('三座信标均已恢复');return;}
- if(dist(b)>14){message('靠近「'+b.name+'」至 14 米内再扫描');return;}
- applyBeacon(b,true);scanned++;
- if(scanned===masts.length&&missionSeconds>0&&(!best||missionSeconds<best))best=missionSeconds;
- storeSave();
+ const res=attempt(activeRoute,state.ids,car.position.x,car.position.z,speed);
+ const b=res.target,verb=actionLabel(b);
+ if(res.reason==='complete'){message('任务已完成');return;}
+ if(res.reason==='range'){message('靠近「'+b.name+'」至 '+b.radius+' 米内再'+verb);return;}
+ if(res.reason==='moving'){message('刹停后再'+verb);return;}
+ state.ids=res.ids;
+ if(res.finished&&state.seconds>0&&(!state.best||state.seconds<state.best))state.best=state.seconds;
+ updateStopVisuals();storeSave();
  ice.material.uniforms.scanCenter.value.set(b.x,b.z);scanAge=0;beep();
  $('flash').classList.add('on');clearTimeout(flashTimer);flashTimer=setTimeout(()=>$('flash').classList.remove('on'),130);
- message(scanned===3?'任务完成 · 三座信标均已恢复':'已恢复 '+b.name);hud();
+ message(res.finished?'任务完成 · '+activeRoute.name:'已'+verb+' · '+b.name);hud();
 }
 function reset(){
- speed=0;yaw=.46;car.position.set(7,height(7,17),17);camInit=true;clearInput();message('已返回营地，保留扫描进度');hud();
+ if(activeRoute.return&&state.ids.length>0&&getTarget()){message('车上有补给，请开回营地交付');return;}
+ setPosition(camp.x,camp.z,.46);clearInput();storeSave();message('已返回营地，任务进度保留');hud();
 }
 function replay(){
- if(scanned!==masts.length)return;
- for(const b of masts)applyBeacon(b,false);
- scanned=0;missionSeconds=0;saveAge=0;storeSave();
- reset();message('新任务已开始 · 最佳用时保留');
+ if(getTarget())return;
+ state=normalize(activeRoute,{best:state.best});saveAge=0;
+ setPosition(camp.x,camp.z,.46);clearInput();updateStopVisuals();storeSave();hud();message('新任务已开始 · 最佳用时保留');
  $('forward-focus').focus({preventScroll:true});
 }
+function showMenu(){
+ if(!driving)return;
+ storeSave();driving=false;clearInput();document.body.classList.remove('driving');$('cover').hidden=false;$('hud').hidden=true;updateMenu();setVolume();
+ $('enter').focus({preventScroll:true});
+}
 function cameraMode(){if(!driving)return;mode=(mode+1)%3;message(['跟车镜头','低空镜头','高位镜头'][mode]);}
-function enter(){if(driving)return;driving=true;document.body.classList.add('driving');$('cover').hidden=true;$('hud').hidden=false;audioStart();setVolume();hud();message(scanned===masts.length?'任务已完成，可自由驾驶或再玩一局':'按住油门，朝绿色信标开过去');}
-$('enter').addEventListener('click',enter);$('cam').addEventListener('click',cameraMode);$('scan').addEventListener('click',scan);$('reset').addEventListener('click',reset);$('replay').addEventListener('click',replay);
+function enter(){
+ if(driving)return;driving=true;camInit=true;document.body.classList.add('driving');$('cover').hidden=true;$('hud').hidden=false;
+ audioStart();setVolume();rebuildMap();hud();message(getTarget()?activeRoute.intro:'任务已完成，可自由驾驶或再玩一局');
+}
+$('enter').addEventListener('click',enter);$('cam').addEventListener('click',cameraMode);$('scan').addEventListener('click',scan);$('reset').addEventListener('click',reset);$('replay').addEventListener('click',replay);$('menu').addEventListener('click',showMenu);
 addEventListener('keydown',e=>{if(keymap[e.code]&&driving){e.preventDefault();keys[keymap[e.code]]=true;}if(e.repeat)return;if(e.code==='KeyE')scan();if(e.code==='KeyC')cameraMode();if(e.code==='KeyR'&&driving)reset();});
 addEventListener('keyup',e=>{if(keymap[e.code])keys[keymap[e.code]]=false;});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;clearInput();$('error').textContent='图形连接暂时中断，正在等待恢复。';$('error').hidden=false;});
 canvas.addEventListener('webglcontextrestored',()=>{running=true;last=performance.now();$('error').hidden=true;});
+const mapXY=(x,z)=>[6+(x+169)/338*88,8+(z+305)/450*96];
+const mapPins=new Map();
+function rebuildMap(){
+ const points=[camp,...activeRoute.stops.filter(b=>b.id!==camp.id)];
+ $('map-pins').replaceChildren();mapPins.clear();
+ $('map-trail').setAttribute('d',points.map((p,i)=>(i?'L':'M')+mapXY(p.x,p.z).join(' ')).join(' ')+(activeRoute.return?'Z':''));
+ for(const b of points){
+  const dot=document.createElementNS('http://www.w3.org/2000/svg','circle'),[x,y]=mapXY(b.x,b.z);
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',b.id==='camp'?3.4:2.8);
+  $('map-pins').append(dot);mapPins.set(b.id,dot);
+ }
+}
 function hud(){
- const target=getTarget();
+ const target=getTarget(),verb=actionLabel(target),[mx,my]=mapXY(car.position.x,car.position.z);
+ $('map-car').setAttribute('cx',mx);$('map-car').setAttribute('cy',my);
+ for(const [id,dot] of mapPins)dot.setAttribute('class',target?.id===id?'target':state.ids.includes(id)?'done':'');
  $('speed').textContent=String(Math.round(Math.abs(speed)*2.75)).padStart(2,'0');
- $('count').textContent='信标 '+scanned+' / '+masts.length;
- $('clock').textContent=target?'用时 '+clockStr(missionSeconds):'完成 '+clockStr(missionSeconds)+(best?' · 最佳 '+clockStr(best):'');
+ $('count').textContent='进度 '+state.ids.length+' / '+activeRoute.stops.length;
+ $('clock').textContent=target?'用时 '+clockStr(state.seconds):'完成 '+clockStr(state.seconds)+(state.best?' · 最佳 '+clockStr(state.best):'');
  $('replay').hidden=!!target;
+ $('route-name').textContent=activeRoute.name;
  $('mission').textContent=target?target.name:'任务完成';
- $('range').textContent=target?(dist(target)<=14?'已到达 · 点「扫描」':'距最近信标 '+Math.round(dist(target))+' 米'):'可以继续自由驾驶';
+ $('range').textContent=target?(dist(target)<=target.radius?(activeRoute.stop&&Math.abs(speed)>1.8?'已到达 · 先刹停':'已到达 · 点「'+verb+'」'):Math.round(dist(target))+' 米 · '+verb):'可以继续自由驾驶';
  $('scan').disabled=!target;
- $('scan').textContent=scanned===3?'已完成':'扫描';
+ $('scan').textContent=target?verb:'已完成';
 }
 function projectTarget(){
  const b=getTarget(), tag=$('reticle');
@@ -392,13 +500,13 @@ function projectTarget(){
 }
 function tick(ms){
  requestAnimationFrame(tick);
- const dt=Math.min(.12,Math.max(.001,(ms-last)/1000));last=ms;
+ const realDt=Math.max(.001,(ms-last)/1000),dt=Math.min(.12,realDt);last=ms;
  if(!running||document.hidden)return;
  frameEMA=frameEMA*.94+dt*.06;perfAge+=dt;
- if(perfAge>3&&frameEMA>.053&&ratio>.69){ratio=Math.max(.68,ratio-.12);renderer.setPixelRatio(Math.min(devicePixelRatio||1,ratio));resize();perfAge=0;}
+ if(quality==='auto'&&perfAge>3&&frameEMA>.053&&ratio>.69){ratio=Math.max(.68,ratio-.12);renderer.setPixelRatio(Math.min(devicePixelRatio||1,ratio));resize();perfAge=0;}
  elapsed+=dt;time.value=elapsed;
  if(driving){
-  if(scanned<masts.length){missionSeconds+=dt;saveAge+=dt;if(saveAge>=4){storeSave();saveAge=0;}}
+  if(state.ids.length<activeRoute.stops.length){state.seconds+=realDt;saveAge+=realDt;if(saveAge>=4){storeSave();saveAge=0;}}
   const throttle=active('forward')?1:0,brake=active('back')?1:0,steer=(active('left')?1:0)-(active('right')?1:0);
   const was=speed;
   speed=clamp(speed+dt*(throttle*13-brake*(speed>1?28:8)),-8,30);
@@ -411,7 +519,10 @@ function tick(ms){
     speed*=.25;
   }
   sim+=dt;car.position.y=height(car.position.x,car.position.z);
-  car.rotation.set(0,yaw,steer*clamp(speed*.005,-.09,.09));
+  const dx=Math.sin(yaw)*2,dz=Math.cos(yaw)*2,p=car.position;
+  const pitch=clamp(Math.atan2(height(p.x-dx,p.z-dz)-height(p.x+dx,p.z+dz),4),-.42,.42);
+  const roll=clamp(Math.atan2(height(p.x+dz,p.z-dx)-height(p.x-dz,p.z+dx),4),-.32,.32);
+  car.rotation.set(pitch,yaw,roll+steer*clamp(speed*.005,-.09,.09),'YXZ');
   for(const w of wheels){w.pivot.rotation.x-=speed*dt/0.65;w.pivot.rotation.y=w.front?steer*.22:0;}
   const beh=mode===1?7.5:mode===2?14:10.5,elev=mode===1?2.65:mode===2?12:5.6;
   dest.set(car.position.x+Math.sin(yaw)*beh,car.position.y+elev,car.position.z+Math.cos(yaw)*beh);
@@ -423,11 +534,11 @@ function tick(ms){
  }else{
   car.rotation.y=-.32;
   let portrait=camera.aspect<.77;
-  camera.position.set((portrait?3:-4)+Math.sin(elapsed*.22)*.8,portrait?8:7.4,portrait?39:37);
-  camera.lookAt(portrait?4:5,portrait?9.8:7.4,-72);
+  camera.position.set((portrait?6:4)+Math.sin(elapsed*.22)*.8,portrait?7.7:7.1,portrait?38:36);
+  camera.lookAt(portrait?12:12,portrait?8.8:7.8,-64);
  }
  scanAge+=dt;ice.material.uniforms.scanTime.value=scanAge;ice.material.uniforms.carPos.value.copy(car.position);ice.material.uniforms.heading.value.set(-Math.sin(yaw),-Math.cos(yaw));
- for(const b of masts){if(!b.done){b.ring.material.opacity=.30+.38*(.5+.5*Math.sin(elapsed*2.1));b.ring.scale.setScalar(1+.17*Math.sin(elapsed*2));}}
+ for(const b of activeRoute.stops){const m=visualStops[b.id];if(m&&!state.ids.includes(b.id)){m.ring.material.opacity=.30+.38*(.5+.5*Math.sin(elapsed*2.1));m.ring.scale.setScalar(1+.17*Math.sin(elapsed*2));}}
  snow.position.set(camera.position.x+(elapsed*.34)%8,Math.max(0,camera.position.y-5),camera.position.z);
  for(let i=0;i<flakes;i++){const k=i*3+1;points[k]-=dt*(1.35+(i%7)*.19);if(points[k]<0)points[k]+=43;}
  snowGeo.attributes.position.needsUpdate=true;
