@@ -3,10 +3,14 @@
 // geometry.bin 原文件约30MB，超过 GitHub 网页上传25MB上限，
 // 改为 gzip 压缩 + Base64 分成8个文本分片存放，页面端下载后
 // 解码、解压，逐字节还原原版二进制，再交给原加载器。
-// V6.3 修复手机端加载失败：分片并行下载+逐片重试+缓存、
-// 逐片解码降低内存峰值、拦截匹配放宽、手机端降层级与阴影、
-// 每一步失败给出可区分的中文提示并可点按重试。
+// V6.3 修复：分片并行下载+逐片重试+缓存、逐片解码、拦截匹配放宽。
+// V6.4 修复「下载完失败」：解压不再只依赖 DecompressionStream——
+// 部分安卓浏览器/WebView 缺它或缺 Blob.stream()，下载完就在解压阶段
+// 失败；现在原生解压不可用/抛错时自动走内置 JS 解压兜底（inflate.js），
+// 并校验完整性。手机端在挂载前就从清单里去掉草/花/灌木层，
+// 不再先全量生成再隐藏，降低内存与 GPU 峰值。
 import { VisionPCG } from './VisionPCG.js';
+import { gunzip } from './inflate.js?v=6.4';
 
 const note = document.getElementById('terrain-loading');
 const PARTS = Array.from({ length: 8 }, (_, i) => `world/geometry-${i + 1}.txt`);
@@ -60,25 +64,91 @@ async function restoreGeometry() {
   stage = '下载地形数据';
   let done = 0;
   setNote(`正在下载雪山河谷地形数据（0/${PARTS.length}，手机流量下可能较慢）…`);
-  const chunks = await Promise.all(PARTS.map(async (url) => {
-    const text = await fetchPart(url);
-    const bytes = decodePart(text);
-    done++;
-    setNote(`正在下载雪山河谷地形数据（${done}/${PARTS.length}，手机流量下可能较慢）…`);
-    return bytes;
-  }));
+  // 最多3片同时下载/解码，避免8片文本同时占内存
+  const chunks = new Array(PARTS.length);
+  let next = 0;
+  async function worker() {
+    while (next < PARTS.length) {
+      const i = next++;
+      const text = await fetchPart(PARTS[i]);
+      chunks[i] = decodePart(text);
+      done++;
+      setNote(`正在下载雪山河谷地形数据（${done}/${PARTS.length}，手机流量下可能较慢）…`);
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
 
   stage = '解压地形数据';
   setNote('正在解压雪山河谷地形数据…');
-  if (typeof DecompressionStream === 'undefined') {
-    throw new Error('当前浏览器不支持解压地形数据，请用最新版 Chrome 打开');
+  // 先试浏览器原生解压；缺 DecompressionStream、缺 Blob.stream()
+  // 或原生解压抛错时，自动走内置 JS 解压兜底，不再直接失败。
+  const canNative = typeof DecompressionStream !== 'undefined' &&
+    typeof Blob !== 'undefined' && Blob.prototype &&
+    typeof Blob.prototype.stream === 'function' &&
+    typeof ReadableStream !== 'undefined' &&
+    typeof ReadableStream.prototype.pipeThrough === 'function';
+  if (canNative) {
+    try {
+      const gz = new Blob(chunks);
+      const stream = gz.stream().pipeThrough(new DecompressionStream('gzip'));
+      const buffer = await new Response(stream).arrayBuffer();
+      if (buffer.byteLength >= 1000000) { chunks.length = 0; return buffer; }
+      throw new Error('原生解压结果不完整');
+    } catch (err) {
+      console.warn('原生解压失败，改用内置解压：', err);
+    }
   }
-  const gz = new Blob(chunks);
+  // 兜底：拼成一整块压缩数据后纯 JS 解压，带进度
+  let total = 0;
+  for (const c of chunks) total += c.length;
+  const gzBytes = new Uint8Array(total);
+  let offset = 0;
+  for (let i = 0; i < chunks.length; i++) {
+    gzBytes.set(chunks[i], offset);
+    offset += chunks[i].length;
+    chunks[i] = null;
+  }
   chunks.length = 0;
-  const stream = gz.stream().pipeThrough(new DecompressionStream('gzip'));
-  const buffer = await new Response(stream).arrayBuffer();
+  const buffer = await gunzip(gzBytes, (p) => {
+    setNote(`正在解压雪山河谷地形数据（${Math.round(p * 100)}%）…`);
+  });
   if (buffer.byteLength < 1000000) throw new Error('地形数据不完整');
   return buffer;
+}
+
+function stripMobileLayers(manifest) {
+  const drop = (key) => /^(grass|flowers|bushes)\//.test(key);
+  for (const section of ['models', 'distant']) {
+    if (!manifest[section]) continue;
+    for (const key of Object.keys(manifest[section])) {
+      if (drop(key)) delete manifest[section][key];
+    }
+  }
+  for (const chunk of manifest.chunks || []) {
+    if (chunk.instances) {
+      for (const key of Object.keys(chunk.instances)) {
+        if (drop(key)) delete chunk.instances[key];
+      }
+    }
+    if (chunk.counts) {
+      chunk.counts.grass = 0;
+      chunk.counts.flowers = 0;
+      chunk.counts.bushes = 0;
+    }
+  }
+  if (manifest.scenery && manifest.scenery.instances) {
+    for (const key of Object.keys(manifest.scenery.instances)) {
+      if (drop(key)) delete manifest.scenery.instances[key];
+    }
+  }
+  if (manifest.accents) {
+    for (const key of Object.keys(manifest.accents)) {
+      const layer = manifest.accents[key] && manifest.accents[key].layer;
+      if (layer === 'Grass' || layer === 'Flowers' || layer === 'Bushes') {
+        delete manifest.accents[key];
+      }
+    }
+  }
 }
 
 async function loadTerrain() {
@@ -101,17 +171,31 @@ async function loadTerrain() {
   // 旧版只认字符串和 Request，导致请求漏到线上不存在的
   // geometry.bin 返回404——这就是手机端加载失败的真因。
   const realFetch = window.fetch.bind(window);
-  window.fetch = (input, init) => {
+  window.fetch = async (input, init) => {
     const url = typeof input === 'string' ? input
       : (input && typeof input.url === 'string') ? input.url
       : String(input || '');
     if (url.includes('geometry.bin')) {
-      return Promise.resolve(new Response(geometry, {
+      return new Response(geometry, {
         status: 200,
         headers: { 'Content-Type': 'application/octet-stream' },
-      }));
+      });
     }
-    return realFetch(input, init);
+    const res = await realFetch(input, init);
+    if (mobile && url.includes('world.json') && res.ok) {
+      // 手机端挂载前就去掉草/花/灌木：原版这三层实例最多，
+      // 先全量生成再隐藏会在挂载瞬间冲高内存/GPU。
+      // 只改清单的 json() 结果，res.url 不变，加载器拼 geometry
+      // 地址不受影响；雪山、冰河、松林、岩石主体保留。
+      try {
+        const manifest = await res.clone().json();
+        stripMobileLayers(manifest);
+        res.json = async () => manifest;
+      } catch (err) {
+        console.warn('手机端地形清单精简失败，按原清单加载：', err);
+      }
+    }
+    return res;
   };
 
   let env;
@@ -123,7 +207,7 @@ async function loadTerrain() {
       toneMapping: false,
       reflect: false,    // 移动端性能克制，不开额外反射
       lod: true,
-      detailBias: mobile ? 0.45 : 0.8,
+      detailBias: mobile ? 0.3 : 0.8,
     });
   } finally {
     window.fetch = realFetch;
