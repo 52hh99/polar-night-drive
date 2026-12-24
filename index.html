@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070f19"><script type="importmap">{"imports":{"three":"./vision/three-shim.js"}}</script><meta name="description" content="在冰湖与雪山间驾驶迈凯伦 720S，穿越霜脊隧道，驶过冰峡斜拉桥。"><link rel="icon" href="data:,"><title>极夜勘探 · McLaren 720S</title><style>:root{color-scheme:dark;--ink:#eff8fa;--mint:#a9f5de;--dim:#afc5cc;--line:#86b5c54b;--pane:#081720d6}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overscroll-behavior:none}body{background:#07121e;color:var(--ink);font-family:system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;overflow:hidden;touch-action:none}[hidden]{display:none!important}canvas,.shade,.flash{position:fixed;inset:0;width:100%;height:100%}canvas{display:block}.shade{pointer-events:none;background:linear-gradient(90deg,#030a10cf 0%,#030a1079 31%,transparent 67%),linear-gradient(0deg,#03090fc9,transparent 28%,transparent 82%,#08121a52);transition:opacity 1s}.driving .shade{opacity:.55;background:linear-gradient(0deg,#03090fd8,transparent 29%,transparent 80%,#07121b70)}button{font:inherit;border:1px solid var(--line);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{cursor:default;opacity:.65}header{position:absolute;z-index:3;top:max(24px,env(safe-area-inset-top));left:max(26px,env(safe-area-inset-left));right:max(26px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center}.badge{display:flex;gap:12px;align-items:center;font:750 14px/1.03 ui-monospace,monospace;letter-spacing:.09em}.badge i,.over i{width:9px;height:9px;transform:rotate(45deg);background:var(--mint);box-shadow:0 0 16px #66ffd6;display:inline-block}.badge small{font-size:11px;color:var(--dim)}.mast-right{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px}#mute,.actions button{background:var(--pane);border-radius:6px;min-height:42px;padding:0 12px}.cover-copy{position:absolute;z-index:2;left:max(7.5vw,24px);top:49%;transform:translateY(-50%);width:min(520px,86vw)}.over{font:650 14px/1.4 ui-monospace,monospace;letter-spacing:.17em;color:var(--mint);display:flex;gap:12px;align-items:center}.over i{width:6px;height:6px}.cover-copy h1{font-size:clamp(3rem,10vw,8rem);font-weight:880;letter-spacing:.015em;line-height:1.02;margin:17px 0 13px;white-space:nowrap;text-shadow:0 5px 44px #020911}.en{font:700 clamp(12px,2.3vw,20px)/1 ui-monospace,monospace;color:#c9e2e8}.cover-copy p{font-size:clamp(15px,2.4vw,18px);margin:25px 0 24px;line-height:1.6;color:#d5e8eb}#enter{display:flex;align-items:center;gap:26px;background:var(--mint);color:#081c20;font-weight:800;font-size:16px;border-radius:4px;padding:13px 17px;box-shadow:0 9px 32px #020b13b0}#enter b{font:600 12px ui-monospace,monospace;letter-spacing:.10em;border-left:1px solid #152d3f55;padding-left:12px}.cover-foot{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:max(26px,env(safe-area-inset-left));right:max(26px,env(safe-area-inset-right));display:flex;justify-content:space-between;color:#c4dbe0;font:600 12px ui-monospace,monospace;letter-spacing:.14em}.brief{position:absolute;top:92px;left:26px;display:grid;gap:5px;padding:11px 14px;background:#07141caa;border-left:2px solid var(--mint);color:var(--ink);border-radius:0 4px 4px 0}.brief b{font-size:16px}.brief #range{color:var(--dim);font-size:14px}.hud-bottom{position:absolute;bottom:max(38px,calc(env(safe-area-inset-bottom) + 26px));left:max(23px,env(safe-area-inset-left));right:max(23px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:end;gap:8px;pointer-events:none}.controls{display:flex;gap:clamp(5px,1.8vw,12px);pointer-events:auto}.controls button{width:clamp(48px,12.2vw,70px);height:clamp(51px,13vw,76px);border-radius:13px;background:#0a202bd9;box-shadow:0 4px 14px #02090da0;font-weight:760;font-size:16px}.controls .go{color:#0a2727;background:#a9f5deef;border-color:#d4fff1}.controls button.down{transform:scale(.95);filter:brightness(1.36)}.telemetry{font-family:ui-monospace,monospace;text-align:center;min-width:62px;padding-bottom:2px;color:var(--mint);text-shadow:0 2px 10px #000}.meter strong{font-size:clamp(29px,6vw,50px);line-height:1;color:white;font-variant-numeric:tabular-nums}.meter small{font-size:10px;margin-left:3px}.telemetry>span{font-size:12px;white-space:nowrap}.actions{position:absolute;bottom:max(126px,calc(env(safe-area-inset-bottom) + 116px));right:max(23px,env(safe-area-inset-right));display:flex;gap:6px}.actions #scan{border-color:#71ecc3cc;color:var(--mint);font-weight:800}.keytips{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#afc5cc;font-size:12px;pointer-events:none}.flash{opacity:0;pointer-events:none;background:radial-gradient(ellipse,#8affd222,transparent 70%);transition:opacity .45s}.flash.on{opacity:1}#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;padding:9px 13px;border:1px solid var(--line);color:#eafff8;background:var(--pane);border-radius:5px;opacity:0;pointer-events:none;transition:.22s;font-size:14px}#toast.on{opacity:1}#reticle{position:absolute;top:0;left:0;pointer-events:none;text-align:center;text-shadow:0 1px 6px #000;display:grid;place-items:center;font:700 12px ui-monospace,monospace;color:var(--mint)}#reticle span{width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--mint);margin-bottom:5px}#error{position:absolute;z-index:9;left:50%;top:18%;transform:translateX(-50%);background:#08121fe8;border:1px solid #a27678;padding:15px;max-width:88%;border-radius:7px}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070f19"><script type="importmap">{"imports":{"three":"./vision/three-shim.js"}}</script><meta name="description" content="在冰湖与雪山间驾驶迈凯伦 720S，穿越霜脊隧道，沿 Vision PCG 雪山河谷逆流而上。"><link rel="icon" href="data:,"><title>极夜勘探 · McLaren 720S</title><style>:root{color-scheme:dark;--ink:#eff8fa;--mint:#a9f5de;--dim:#afc5cc;--line:#86b5c54b;--pane:#081720d6}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overscroll-behavior:none}body{background:#07121e;color:var(--ink);font-family:system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;overflow:hidden;touch-action:none}[hidden]{display:none!important}canvas,.shade,.flash{position:fixed;inset:0;width:100%;height:100%}canvas{display:block}.shade{pointer-events:none;background:linear-gradient(90deg,#030a10cf 0%,#030a1079 31%,transparent 67%),linear-gradient(0deg,#03090fc9,transparent 28%,transparent 82%,#08121a52);transition:opacity 1s}.driving .shade{opacity:.55;background:linear-gradient(0deg,#03090fd8,transparent 29%,transparent 80%,#07121b70)}button{font:inherit;border:1px solid var(--line);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{cursor:default;opacity:.65}header{position:absolute;z-index:3;top:max(24px,env(safe-area-inset-top));left:max(26px,env(safe-area-inset-left));right:max(26px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center}.badge{display:flex;gap:12px;align-items:center;font:750 14px/1.03 ui-monospace,monospace;letter-spacing:.09em}.badge i,.over i{width:9px;height:9px;transform:rotate(45deg);background:var(--mint);box-shadow:0 0 16px #66ffd6;display:inline-block}.badge small{font-size:11px;color:var(--dim)}.mast-right{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px}#mute,.actions button{background:var(--pane);border-radius:6px;min-height:42px;padding:0 12px}.cover-copy{position:absolute;z-index:2;left:max(7.5vw,24px);top:49%;transform:translateY(-50%);width:min(520px,86vw)}.over{font:650 14px/1.4 ui-monospace,monospace;letter-spacing:.17em;color:var(--mint);display:flex;gap:12px;align-items:center}.over i{width:6px;height:6px}.cover-copy h1{font-size:clamp(3rem,10vw,8rem);font-weight:880;letter-spacing:.015em;line-height:1.02;margin:17px 0 13px;white-space:nowrap;text-shadow:0 5px 44px #020911}.en{font:700 clamp(12px,2.3vw,20px)/1 ui-monospace,monospace;color:#c9e2e8}.cover-copy p{font-size:clamp(15px,2.4vw,18px);margin:25px 0 24px;line-height:1.6;color:#d5e8eb}#enter{display:flex;align-items:center;gap:26px;background:var(--mint);color:#081c20;font-weight:800;font-size:16px;border-radius:4px;padding:13px 17px;box-shadow:0 9px 32px #020b13b0}#enter b{font:600 12px ui-monospace,monospace;letter-spacing:.10em;border-left:1px solid #152d3f55;padding-left:12px}.cover-foot{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:max(26px,env(safe-area-inset-left));right:max(26px,env(safe-area-inset-right));display:flex;justify-content:space-between;color:#c4dbe0;font:600 12px ui-monospace,monospace;letter-spacing:.14em}.brief{position:absolute;top:92px;left:26px;display:grid;gap:5px;padding:11px 14px;background:#07141caa;border-left:2px solid var(--mint);color:var(--ink);border-radius:0 4px 4px 0}.brief b{font-size:16px}.brief #range{color:var(--dim);font-size:14px}.hud-bottom{position:absolute;bottom:max(38px,calc(env(safe-area-inset-bottom) + 26px));left:max(23px,env(safe-area-inset-left));right:max(23px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:end;gap:8px;pointer-events:none}.controls{display:flex;gap:clamp(5px,1.8vw,12px);pointer-events:auto}.controls button{width:clamp(48px,12.2vw,70px);height:clamp(51px,13vw,76px);border-radius:13px;background:#0a202bd9;box-shadow:0 4px 14px #02090da0;font-weight:760;font-size:16px}.controls .go{color:#0a2727;background:#a9f5deef;border-color:#d4fff1}.controls button.down{transform:scale(.95);filter:brightness(1.36)}.telemetry{font-family:ui-monospace,monospace;text-align:center;min-width:62px;padding-bottom:2px;color:var(--mint);text-shadow:0 2px 10px #000}.meter strong{font-size:clamp(29px,6vw,50px);line-height:1;color:white;font-variant-numeric:tabular-nums}.meter small{font-size:10px;margin-left:3px}.telemetry>span{font-size:12px;white-space:nowrap}.actions{position:absolute;bottom:max(126px,calc(env(safe-area-inset-bottom) + 116px));right:max(23px,env(safe-area-inset-right));display:flex;gap:6px}.actions #scan{border-color:#71ecc3cc;color:var(--mint);font-weight:800}.keytips{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#afc5cc;font-size:12px;pointer-events:none}.flash{opacity:0;pointer-events:none;background:radial-gradient(ellipse,#8affd222,transparent 70%);transition:opacity .45s}.flash.on{opacity:1}#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;padding:9px 13px;border:1px solid var(--line);color:#eafff8;background:var(--pane);border-radius:5px;opacity:0;pointer-events:none;transition:.22s;font-size:14px}#toast.on{opacity:1}#reticle{position:absolute;top:0;left:0;pointer-events:none;text-align:center;text-shadow:0 1px 6px #000;display:grid;place-items:center;font:700 12px ui-monospace,monospace;color:var(--mint)}#reticle span{width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--mint);margin-bottom:5px}#error{position:absolute;z-index:9;left:50%;top:18%;transform:translateX(-50%);background:#08121fe8;border:1px solid #a27678;padding:15px;max-width:88%;border-radius:7px}
 @media(max-width:560px){header{left:16px;right:16px;top:max(14px,env(safe-area-inset-top))}.mast-right #state{display:none}.cover-copy{top:auto;bottom:max(66px,calc(env(safe-area-inset-bottom) + 54px));transform:none}.shade{background:linear-gradient(0deg,#01090feb 0%,#04111bc2 23%,transparent 68%)}.cover-copy p{margin:17px 0 20px}.cover-foot{left:24px;right:20px;bottom:max(17px,env(safe-area-inset-bottom));letter-spacing:.06em}.brief{left:16px;top:72px}.hud-bottom{left:13px;right:13px;bottom:max(23px,calc(env(safe-area-inset-bottom) + 12px))}.actions{right:13px;bottom:max(85px,calc(env(safe-area-inset-bottom) + 77px))}.keytips{display:none}.meter small{display:block;margin:1px 0 3px}}
 @media(max-height:540px){.cover-copy{top:50%;bottom:auto;transform:translateY(-43%)}.cover-copy h1{font-size:3.7rem;margin:8px 0}.cover-copy p{margin:12px 0}.cover-foot{bottom:11px}.brief{top:64px}.hud-bottom{bottom:19px}.actions{bottom:83px}.controls button{height:50px}.keytips{display:none}}
 
@@ -88,13 +88,13 @@ body, body * {
  user-select:text;
 }
 
-/* Keep all five route choices together above the start button. */
+/* Keep route choices together above the start button. */
 @media(max-width:560px){
- #routes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #routes{gap:4px}
  #routes button{padding:5px 1px;font-size:clamp(11px,3.1vw,13px);min-height:38px}
 }
 @media(max-height:540px) and (min-width:561px){
- #routes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #routes{gap:4px}
  #routes button{padding:4px 0;font-size:clamp(10px,1.63vw,12px)}
 }
 
@@ -188,13 +188,79 @@ body, body * {
  .actions{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px);gap:3px}
  .actions button{padding-inline:6px;min-height:36px;font-size:12px}
 }
-#terrain-loading{position:fixed;left:50%;bottom:max(86px,calc(env(safe-area-inset-bottom) + 76px));transform:translateX(-50%);z-index:8;background:#081720d6;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:13px;padding:9px 14px;white-space:nowrap;pointer-events:none}
+#terrain-loading{color:var(--mint);font-size:13px;margin:9px 0 12px;line-height:1.4}
+#terrain-loading.failed,#snow-status.failed{color:#ffd08b}
+#snow-status{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+ padding:12px 18px;background:#061420db;color:var(--mint);border-radius:8px;text-align:center;
+ width:max-content;max-width:90vw;font-size:14px;line-height:1.4}
+#source{display:inline-block;color:#b7f3e5;text-decoration:none;letter-spacing:.05em;white-space:nowrap}
+#source:hover,#source:focus-visible{text-decoration:underline}
+.cover-foot{align-items:center}
+@media(max-width:365px){
+ .cover-foot{font-size:11px;letter-spacing:0;left:13px;right:13px}
+}
+#routes{display:grid;grid-template-columns:repeat(6,1fr);max-width:min(505px,36.5vw)}
+#routes button{padding-inline:3px;white-space:nowrap}
+#route-note,#terrain-loading,#save-note{text-shadow:0 1px 4px #030a10}
+@media(max-width:1040px),(max-aspect-ratio:13/10){
+ #routes{grid-template-columns:repeat(3,minmax(0,1fr));max-width:336px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #routes{max-width:min(305px,39vw);grid-template-columns:repeat(3,minmax(0,1fr))}
+ #routes button{min-height:32px;font-size:12px}
+ #route-note,#terrain-loading{font-size:11px;margin:5px 0 8px}
+ .cover-copy #route-note{max-width:min(100%,39vw);line-height:1.35}
+}
+@media(max-height:370px) and (orientation:landscape){
+ .cover-copy{top:calc(50% + 16px);transform:translateY(-50%)}
+ #routes button{min-height:29px}
+ #enter{padding-block:7px}
+ .cover-foot{display:none}
+}
+#snow-cover{
+ border-radius:4px;border-color:#97ceff8c;background:#091d33d6;color:#d1edff;
+ font-size:15px;font-weight:650;padding:0 16px
+}
+#snow-cover:hover,#snow-hud:hover{background:#1a3b56}
+#snow-hud{color:#c2e9ff;border-color:#98d3ff94}
+#snowfall-toggle[aria-pressed=false]{color:var(--dim)}
+#photo-tools #drive-valley{color:#061821;background:var(--mint);font-weight:700}
+@media(max-width:1040px),(max-height:540px){
+ #enter b{display:none}
+ #snow-cover{padding:0 12px;font-size:14px}
+}
+@media(max-width:560px),(max-width:760px) and (orientation:landscape){
+ #watch svg{display:none}
+ #snow-cover,#watch{padding-inline:9px;font-size:13px}
+ #enter{padding-inline:12px}
+ .actions button{padding-inline:7px;font-size:14px}
+}
+@media(max-width:375px){
+ .start-actions{gap:5px}
+ #enter{padding-inline:9px;font-size:14px}
+ #photo-tools button{padding-inline:9px}
+}
+@media(max-width:560px) and (orientation:landscape){
+ #routes{max-width:max(196px,46vw)}
+ #routes button{font-size:11px}
+ #snow-cover,#watch,#enter{padding-inline:6px;font-size:12px}
+}
+@media(max-width:420px){
+ .actions{gap:3px}
+ .actions button{padding-inline:5px;font-size:13px}
+}
+@media(max-width:360px),(max-height:360px) and (max-width:560px){
+ .actions button{padding-inline:3px;font-size:12px}
+}
 </style></head><body>
 <canvas id="scene" aria-label="冰原驾驶场景"></canvas><div class="shade"></div><div class="flash" id="flash"></div>
-<div id="terrain-loading" role="status" hidden>正在加载雪山河谷地形…</div>
 <div id="loading" role="status"><i aria-hidden="true"></i>正在准备冰原与极光</div>
 <header id="mast"><div class="badge"><i></i><span>POLAR<br><small>EXPEDITION</small></span></div><div class="mast-right"><span id="state">极地观测站 · 信号正常</span><button id="photo" aria-label="进入观景模式" title="观景 (P)">观景</button><button id="quality" aria-label="切换画质">画质：写实</button><button id="mute" aria-pressed="false" aria-label="切换音效">静音</button></div></header>
-<main id="cover"><div class="cover-copy"><div class="over"><i></i> <span>北纬 78° · 霜脊山口</span></div><h1>极夜勘探</h1><div class="en">P O L A R &nbsp; N I G H T</div><p>迈凯伦 <strong>720S</strong>　·　极光营地</p><div id="routes" role="group" aria-label="任务路线"><button data-route="pass">雪山隧道</button><button data-route="sprint">极光竞速</button><button data-route="classic">信标巡检</button><button data-route="ridge">山脊观测</button><button data-route="rescue">冰湖补给</button></div><p id="route-note"></p><div class="start-actions"><button id="enter"><span id="enter-label">进入冰原</span><b>启动引擎</b></button><button id="watch" title="在冰湖看极光 (G)"><svg width="21" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 17 6-7 4 4 5-5 5 8H1ZM2 9c5-7 9 2 16-6M2 6c5-7 9 2 16-5"/></svg>看极光</button><button id="snow-cover" title="一键去看雪山河谷">去看雪山</button></div><span id="save-note"></span></div><div class="cover-foot"><span>V6.5 / AURORA</span><span>实时 3D · 触屏 / 键盘</span></div></main>
+<main id="cover"><div class="cover-copy"><div class="over"><i></i> <span id="location">北纬 78° · 霜脊山口</span></div><h1>极夜勘探</h1><div class="en">P O L A R &nbsp; N I G H T</div><p>迈凯伦 <strong>720S</strong>　·　<span id="base-name">极光营地</span></p><div id="routes" role="group" aria-label="任务路线"><button data-route="pass">雪山隧道</button>
+<button data-route="valley">雪山河谷</button>
+<button data-route="sprint">极光竞速</button><button data-route="classic">信标巡检</button><button data-route="ridge">山脊观测</button><button data-route="rescue">冰湖补给</button></div><p id="route-note"></p>
+<div id="terrain-loading" role="status" hidden></div>
+<div class="start-actions"><button id="enter"><span id="enter-label">进入冰原</span><b>启动引擎</b></button><button id="watch" title="在冰湖看极光 (G)"><svg width="21" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 17 6-7 4 4 5-5 5 8H1ZM2 9c5-7 9 2 16-6M2 6c5-7 9 2 16-5"/></svg>看极光</button><button id="snow-cover" title="一键去看雪山河谷">去看雪山</button></div><span id="save-note"></span></div><div class="cover-foot"><span>V6.6 / <span id="edition">AURORA</span><a id="source" href="https://visionpcg.com/scenes/frost-peaks?seed=2829908337&amp;size=256&amp;lang=zh-Hant" target="_blank" rel="noopener noreferrer" hidden>Vision PCG ↗</a></span><span>实时 3D · 触屏 / 键盘</span></div></main>
 <section id="hud" hidden aria-label="驾驶仪表">
 <div class="brief"><div class="over"><i></i><span id="route-name">勘探任务</span></div><b id="mission">寻找冰原信标</b><span id="range">正在定位</span><span id="clock">用时 00:00</span></div>
 <svg id="nav-map" viewBox="0 0 100 112" role="img" aria-label="任务小地图"><rect x="1" y="1" width="98" height="110" rx="10"/><path id="map-trail"/><g id="map-pins"></g><circle id="map-car" r="3.7"/></svg><div id="reticle"><span></span><b id="mark"></b></div>
@@ -203,8 +269,10 @@ body, body * {
 <div class="controls right"><button data-key="back" aria-label="刹车或倒车">刹车</button><button data-key="forward" id="forward-focus" class="go" aria-label="加速">油门</button></div></div>
 <div class="actions"><button id="menu" aria-label="保存并返回路线菜单">路线</button><button id="cam" aria-label="切换驾驶镜头">镜头</button><button id="scan">扫描</button><button id="reset">回营</button><button id="snow-hud" aria-label="一键去看雪山河谷">去看雪山</button><button id="snowfall-toggle" aria-label="开关飘雪特效" aria-pressed="true">飘雪：开</button><button id="replay" hidden>再玩一局</button></div>
 <div class="keytips">WASD / 方向键 驾驶　 E 扫描　 C 镜头　 P 观景</div><div id="toast" role="status" aria-live="polite"></div></section>
+<div id="snow-status" role="status" hidden></div>
 <aside id="photo-tools" hidden aria-label="观景模式">
  <span id="photo-hint">拖动环视 · 滚轮或双指缩放 · 轻点隐藏工具</span>
+ <button id="drive-valley" hidden>冰河驾驶</button>
  <button id="aurora" aria-pressed="false">看极光</button><button id="capture">保存照片</button><button id="leave-photo">返回</button>
 </aside>
 <div id="error" hidden role="alert"></div><script>/* Three.js r186 打包版（含 OrbitControls、EffectComposer 等组件），原以 base64 内嵌在 v4.html，
@@ -4984,6 +5052,8 @@ three/build/three.module.js:
  if(typeof module==='object')module.exports=api;else root.Pass=api;
 })(globalThis);
 </script>
+<script src="./vision/river.js"></script>
+<script src="./vision/snowfall.js"></script>
 <script>(function(root){
 'use strict';
 const camp={id:'camp',name:'极光营地',x:7,z:17,radius:15};
@@ -4996,6 +5066,7 @@ const routes={
   mountainStop('daylight','南洞口',pass.OUT),mountainStop('skyway','冰峡大桥',411),
   mountainStop('lodge','极光山顶站',526)
  ]},
+ ...(typeof FrostRiver==='undefined'?{}:{valley:FrostRiver.route}),
  sprint:{name:'极光竞速',verb:'自动打卡',intro:'依次驶近五道光环，自动打卡。45 秒内夺金！',ordered:true,race:true,auto:true,stops:[
   station('gate1','01 · 冰湾',-22,-42),station('gate2','02 · 东弯',35,-95),
   station('gate3','03 · 星桥',5,-165),station('gate4','04 · 西弯',-55,-196),
@@ -5013,7 +5084,11 @@ function normalize(route,raw){
  if(route.ordered){const gap=route.stops.findIndex(b=>!ids.includes(b.id));if(gap>=0)ids=ids.slice(0,gap);}
  if(route.return&&ids.length!==route.stops.length)ids=ids.filter(x=>x!==camp.id);
  const p=raw.pose;
- const pose=p&&Number.isFinite(p.x)&&Math.abs(p.x)<169&&Number.isFinite(p.z)&&p.z>-305&&pass.contains(p.x,p.z)&&Number.isFinite(p.yaw)?{x:p.x,z:p.z,yaw:p.yaw}:null;
+ let pose=null;
+ if(route===routes.valley)pose=FrostRiver.restore(p);
+ else if(p&&Number.isFinite(p.x)&&Math.abs(p.x)<169&&Number.isFinite(p.z)&&p.z>-305&&pass.contains(p.x,p.z)&&Number.isFinite(p.yaw)){
+  pose={x:p.x,z:p.z,yaw:p.yaw};
+ }
  return {ids,seconds:time(raw.seconds),best:time(raw.best),pose};
 }
 function next(route,ids,x,z){
@@ -5025,6 +5100,7 @@ function next(route,ids,x,z){
 // A 4.5 m capture zone exceeds a full simulation step at top speed.
 // Its leading edge coincides with the physical threshold of each portal.
 function reached(point,x,z){
+ if(point.river)return FrostRiver.crossed(point,x,z);
  if(point.crossing)return z>=point.z-.25&&z<=point.z+4.25&&pass.contains(x,z);
  return Math.hypot(x-point.x,z-point.z)<=point.radius;
 }
@@ -8088,6 +8164,16 @@ const Lens=(()=>{
 const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const {routes,camp,normalize,next,attempt}=Expedition;
 const isPass=()=>activeId==='pass';
+const isValley=()=>activeId==='valley';
+let valley=null,riverPose=routes.valley?.start,valleyPending=false,valleyError='';
+const inValley=()=>valley?.root.visible===true;
+let mountainView=false;
+const photoHint=$('photo-hint').textContent;
+const overlook=routes.valley?FrostRiver.sample(30):null;
+if(!routes.valley){
+ document.querySelector('[data-route=valley]').hidden=true;
+ $('snow-cover').hidden=$('snow-hud').hidden=true;
+}
 const startHeading=()=>activeRoute.heading??.46;
 const canvas=$('scene');
 const loading=$('loading');
@@ -8109,8 +8195,11 @@ catch {
 }
 // Keep the same high resolution terrain on touch screens. Quality changes
 // are live and affect the shading, sampling and resolution of the frame.
-let ratio=1,quality='ultra';
-try{const q=localStorage.getItem('polar-quality');if(['auto','low','high','ultra'].includes(q))quality=q;}catch{}
+let ratio=1,quality='ultra',customQuality=false;
+try{
+ const q=localStorage.getItem('polar-quality');
+ if(['auto','low','high','ultra'].includes(q)){quality=q;customQuality=true;}
+}catch{}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,ratio));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -8119,6 +8208,7 @@ const textures=Scans.load(renderer);
 const maps={...textures.uniforms,nightLight:{value:new THREE.Vector3()}};
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(56,1,.12,1350);
 scene.fog=new THREE.FogExp2(0x5a7e99,.00195);
+const lakeFog=scene.fog,riverFog=new THREE.FogExp2(0x354d69,.0058);
 const fill=new THREE.HemisphereLight(0xb2dfff,0x334d51,2.05);scene.add(fill);
 const moonlight=new THREE.DirectionalLight(0xcce4ff,2.35);
 moonlight.position.set(144,110,-240);scene.add(moonlight);
@@ -8128,7 +8218,8 @@ const {vertex:vert,noise}=Polar;
 const reflection=Polar.reflection(lens.type);
 const sky=NightSky.create(time,maps,detailLevel,renderer.capabilities.maxTextureSize);
 const skyline=Polar.sectors(Polar.mountains(false,maps),6,8,[-560,-720,560,1160]);
-scene.add(sky,skyline);
+const icefield=new THREE.Group();
+scene.add(sky,icefield);icefield.add(skyline);
 window.__polar={scene,camera,renderer};
 function rng(seed){return()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296}
 const rand=rng(12013);
@@ -8251,7 +8342,7 @@ const ice=new THREE.Mesh(lakeGeo,new THREE.ShaderMaterial({
  }`
 }));
 const lake=Polar.sectors(ice,4,7,[-390,-390,390,770]);
-scene.add(lake);
+icefield.add(lake);
 const prism=[];
 const outlines=[[-.86,-.30],[-.57,-.83],[.39,-.89],[.87,-.44],[.92,.28],[.30,.83],[-.59,.71]];
 const levels=[0,.30,.66,1];
@@ -8356,7 +8447,7 @@ function makeLabel(width,height,draw){
  return new THREE.MeshBasicMaterial({map:label,transparent:true,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
 }
 // Warm expedition camp, outside the spawn corridor.
-const depot=new THREE.Group();depot.position.set(21,height(21,11),11);scene.add(depot);
+const depot=new THREE.Group();depot.position.set(21,height(21,11),11);icefield.add(depot);
 const wall=new THREE.MeshStandardMaterial({color:0x334e60,metalness:.24,roughness:.66});
 // Powder-coated sheet metal with weathered vertical seams, fasteners
 // and windblown frost. Preserve the local porch lamp and scene lighting.
@@ -8493,25 +8584,25 @@ groups.clear();
 const northShore=new THREE.Group();
 northShore.add(Polar.partitionInstances(shards,90),Polar.partitionInstances(drift,114),
  Polar.partitionInstances(iceFaces,90));
-scene.add(northShore);
+icefield.add(northShore);
 const stationClock=Polar.outposts(northShore,height);
 const roadUniforms={
  ...maps,...reflection.uniforms,detail:detailLevel,t:time,carPos:ice.material.uniforms.carPos,heading:ice.material.uniforms.heading,
  stopLight:{value:0}
 };
-const mountainPass=Alpine.create(scene,roadUniforms,makeLabel,false,lakeHeight);
+const mountainPass=Alpine.create(icefield,roadUniforms,makeLabel,false,lakeHeight);
 const surfaces=[];
 scene.traverse(o=>{if(o.material?.userData.reflector)surfaces.push(o);});
 const ceilingLight=new THREE.DirectionalLight(0x9cdbff,0);
 ceilingLight.position.set(4,10,-1);scene.add(ceilingLight);
-const guide=new THREE.Group();scene.add(guide);const guideGlow=new THREE.MeshBasicMaterial({color:0xffba57});
+const guide=new THREE.Group();icefield.add(guide);const guideGlow=new THREE.MeshBasicMaterial({color:0xffba57});
 for(const [x,z] of [[-14,-13],[-31,-30],[-47,-49],[-71,-74],[-82,-93],[-95,-110],[-104,-148],[-110,-176]]){
  const y=height(x,z);box(guide,dark,x,y+.53,z,.11,1.1,.11);box(guide,guideGlow,x,y+1.04,z,.35,.26,.16);
 }
 const visualStops={};
 for(const [routeId,route] of Object.entries(routes))for(const b of route.stops){
- if(b.id==='camp'||routeId==='pass')continue;
- const g=new THREE.Group();g.position.set(b.x,height(b.x,b.z),b.z);scene.add(g);
+ if(b.id==='camp'||routeId==='pass'||b.river)continue;
+ const g=new THREE.Group();g.position.set(b.x,height(b.x,b.z),b.z);icefield.add(g);
  const isCrate=routeId==='rescue', color=route.race?0xff91dc:routeId==='ridge'?0xffba57:isCrate?0x79acff:0x7effdb;
  const light=new THREE.MeshBasicMaterial({color});
  if(route.race){
@@ -8559,7 +8650,24 @@ for(const [routeId,route] of Object.entries(routes))for(const b of route.stops){
  beam.position.y=10.6;if(!route.race)g.add(beam);
  visualStops[b.id]={g,light,ring,beam,color,routeId};
 }
-const snow=Polar.snowfall(false,time,rand,new THREE.Vector2(Pass.IN,Pass.OUT));
+const snow=Polar.snowfall(mobile,time,rand,new THREE.Vector2(Pass.IN,Pass.OUT));
+const foreground=typeof createPolarSnowfall==='function'?createPolarSnowfall(THREE,mobile):null;
+if(foreground)snow.add(foreground.points);
+window.__polarSnowfall=foreground?.points??snow;
+let snowEnabled=true;
+try{snowEnabled=localStorage.getItem('polar-snowfall')!=='off';}catch{}
+function refreshSnow(){
+ $('snowfall-toggle').textContent=snowEnabled?'飘雪：开':'飘雪：关';
+ $('snowfall-toggle').setAttribute('aria-pressed',String(snowEnabled));
+ if(foreground)foreground.points.visible=snowEnabled;
+ snow.visible=snowEnabled;
+}
+$('snowfall-toggle').addEventListener('click',()=>{
+ snowEnabled=!snowEnabled;
+ try{localStorage.setItem('polar-snowfall',snowEnabled?'on':'off');}catch{}
+ refreshSnow();
+});
+refreshSnow();
 const snowGeo=snow.geometry,flakes=snowGeo.attributes.position.count;
 scene.add(snow);
 let driving=false, speed=0, yaw=.46, mode=0, scanAge=99, running=true;
@@ -8571,10 +8679,12 @@ try{
  if(x&&typeof x==='object'&&!Array.isArray(x))profile=x;
  if(!profile.classic)profile.classic=JSON.parse(localStorage.getItem('polar-night-drive/v1')||'{}');
 }catch{}
-let activeId=Object.hasOwn(routes,profile.selected)?profile.selected:'pass';
+const pageURL=new URL(location.href);
+const routeParam=pageURL.searchParams.get('route');
+let activeId=Object.hasOwn(routes,routeParam)?routeParam:Object.hasOwn(routes,profile.selected)?profile.selected:'pass';
 let activeRoute=routes[activeId], state=normalize(activeRoute,profile[activeId]),saveAge=0;
 function storeSave(){
- const pose={x:car.position.x,z:car.position.z,yaw};
+ const pose=isValley()?{distance:riverPose.distance,offset:riverPose.offset}:{x:car.position.x,z:car.position.z,yaw};
  profile[activeId]={...state,pose};profile.selected=activeId;
  try{localStorage.setItem(saveKey,JSON.stringify(profile));}catch{}
 }
@@ -8587,28 +8697,94 @@ function updateStopVisuals(){
  }
  guide.visible=driving&&activeId==='ridge';
 }
-function setPosition(x,z,a){
- vapour.reset();speed=0;yaw=a;car.position.set(x,height(x,z),z);camInit=true;
+function setPosition(x,z,a,y=height(x,z)){
+ vapour.reset();speed=0;yaw=a;car.position.set(x,y,z);camInit=true;
+}
+function setRiverPosition(p){
+ riverPose=p;
+ setPosition(p.x,p.z,p.yaw,p.y);
+}
+function returnToStart(){
+ if(isValley())setRiverPosition(activeRoute.start);
+ else setPosition(camp.x,camp.z,startHeading());
 }
 function restorePosition(){
+ if(isValley()){setRiverPosition(state.pose||activeRoute.start);return;}
  const p=state.pose;
  if(p&&!obstacles.some(o=>Math.hypot(o.x-p.x,o.z-p.z)<o.r))setPosition(p.x,p.z,p.yaw);
  else setPosition(camp.x,camp.z,startHeading());
 }
+// The original routes remain available while the optional world downloads.
+async function prepareValley(){
+ if(valleyPending||valley)return;
+ valleyPending=true;valleyError='';
+ const status=$('terrain-loading');
+ status.textContent='正在准备雪山河谷 · 约 19 MB';
+ updateMenu();updateSnowTools();
+ try{
+  const {loadValley}=await import('./vision/terrain.js?v=6.6-river');
+  valley=await loadValley({camera,renderer,ice:ice.material,course:FrostRiver,makeLabel,mobile},event=>{
+   status.textContent=event.loaded===event.total?'正在生成雪山河谷…':
+    event.type==='inflate'?'正在解压河谷地形 · '+event.loaded+'%':
+    '正在加载雪山河谷 · '+event.loaded+' / '+event.total;
+   if(mountainView)updateSnowTools();
+  });
+  scene.add(valley.root);
+  window.__polarTerrain=valley.env;
+ }catch(error){
+  console.warn('雪山河谷加载失败',error);
+  const reason=/^(读取地形配置|生成地形|读取地形分片|地形解压|地形分片 [1-8] 下载)失败$/.test(error.message)?error.message:'河谷加载失败';
+  valleyError=reason+'，请重试';
+ }finally{
+  valleyPending=false;
+  if(isValley()||mountainView){updateMenu();updateSnowTools();last=performance.now();}
+ }
+}
+function syncWorld(){
+ const useRiver=!!valley&&(isValley()||mountainView);
+ // Start touch devices on adaptive resolution for Frost Peaks only.
+ // Once a driver chooses a quality level it always takes precedence.
+ if(mobile&&!customQuality){
+  const desired=useRiver?'auto':'ultra';
+  if(quality!==desired){quality=desired;qualityRefresh();}
+ }
+ icefield.visible=!useRiver;
+ if(valley)valley.root.visible=useRiver;
+ vehicle.root.visible=!mountainView;
+ scene.fog=useRiver?riverFog:lakeFog;
+ // No tunnel over the river. Move the shelter interval outside the map.
+ snow.material.uniforms.shelter.value.set(useRiver?1e4:Pass.IN,useRiver?1e4+1:Pass.OUT);
+}
 function updateMenu(){
- $('hud').classList.toggle('pass',isPass());
+ $('hud').classList.toggle('pass',isPass()||isValley());
  document.querySelector('.keytips').textContent='WASD / 方向键 驾驶　'+
   (activeRoute.auto?'R 回营':'E '+activeRoute.verb)+'　 C 镜头　 P 观景';
  for(const b of document.querySelectorAll('[data-route]'))b.setAttribute('aria-pressed',String(b.dataset.route===activeId));
+ const river=isValley(),pending=river&&!valley;
+ syncWorld();
+ $('location').textContent=river?'北纬 78° · 雪山河谷':'北纬 78° · 霜脊山口';
+ $('base-name').textContent=river?'冰河营地':'极光营地';
+ $('source').hidden=!river;$('edition').hidden=river;
  $('route-note').textContent=activeRoute.intro;
- $('enter-label').textContent=state.ids.length===activeRoute.stops.length?'继续自由驾驶':state.ids.length?'继续任务':'出发';
+ $('route-note').hidden=pending;
+ $('terrain-loading').hidden=!pending;
+ $('terrain-loading').classList.toggle('failed',!!valleyError);
+ if(pending&&valleyError)$('terrain-loading').textContent=valleyError;
+ $('enter').disabled=pending&&!valleyError;
+ $('enter').querySelector('b').hidden=pending;
+ $('snow-cover').disabled=$('watch').disabled=$('photo').disabled=pending;
+ $('watch').title=river?'在河谷看极光 (G)':'在冰湖看极光 (G)';
+ $('enter-label').textContent=state.ids.length===activeRoute.stops.length?(river?'继续巡航':'继续自由驾驶'):state.ids.length?'继续任务':'出发';
+ if(pending)$('enter-label').textContent=valleyError?'重试加载':'加载中…';
  $('save-note').textContent=state.ids.length?'本机进度：'+state.ids.length+' / '+activeRoute.stops.length:'';
  if(activeRoute.race&&state.best)$('save-note').textContent+=(state.ids.length?' · ':'')+'最佳 '+raceTime(state.best)+' '+Expedition.medal(state.best);
 }
 function selectRoute(id){
  if(driving||!Object.hasOwn(routes,id)||id===activeId)return;
  storeSave();activeId=id;activeRoute=routes[id];state=normalize(activeRoute,profile[id]);saveAge=0;
- restorePosition();updateStopVisuals();updateMenu();rebuildMap();storeSave();framing();
+ if(routeParam&&pageURL.protocol!=='file:'){pageURL.searchParams.set('route',id);history.replaceState(null,'',pageURL);}
+ restorePosition();updateStopVisuals();updateMenu();rebuildMap();storeSave();resize();
+ if(isValley())prepareValley();
 }
 function raceTime(t){
  return clockStr(t)+'.'+Math.floor(t*10)%10;
@@ -8621,14 +8797,19 @@ let audio, osc, tone, master, echo, muted=false;
 const aim=new THREE.Vector3(), dest=new THREE.Vector3(), cf=new THREE.Vector3(), follow=new THREE.Vector3();
 const keys=Object.create(null), pointer=new Map(), keymap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
 restorePosition();updateStopVisuals();updateMenu();
+if(isValley())prepareValley();
 for(const b of document.querySelectorAll('[data-route]'))b.addEventListener('click',()=>selectRoute(b.dataset.route));
 // Inspection view keeps the driving transform, wheels and race clock frozen.
 // Its own camera can orbit independently while sky, lights and snow animate.
 const gallery={active:false,aurora:false,origin:null,pan:1.8,pitch:.265,fov:65,
  angle:0,tilt:0,distance:1,touches:new Map(),tap:null,capture:false};
 function setGallery(on){
- if(on===gallery.active)return;
+ if(on===gallery.active||on&&isValley()&&!valley)return;
  if(on)gallery.origin=document.activeElement;
+ if(!on&&mountainView){
+  mountainView=false;
+  syncWorld();updateSnowTools();resize();
+ }
  gallery.active=on;
  gallery.aurora=false;$('aurora').textContent='看极光';$('aurora').setAttribute('aria-pressed','false');
  clearInput();gallery.capture=false;
@@ -8637,11 +8818,15 @@ function setGallery(on){
    storeSave();
    vehicle.root.position.copy(car.position);
    vehicle.root.rotation.set(car.rotation.x,yaw,car.rotation.z,'YXZ');
+  }else if(inValley()){
+   parkOnRiver();
   }else{
    vehicle.root.position.set(camp.x,height(camp.x,camp.z),camp.z);
    vehicle.root.rotation.set(0,2.42+(isPass()?Math.PI:0),0,'YXZ');
   }
-  gallery.angle=driving?yaw-.63:(isPass()?Math.PI:0);
+  gallery.pan=inValley()?.72:1.8;
+  gallery.pitch=inValley()?.42:.265;
+  gallery.angle=driving?yaw-.63:inValley()?overlook.yaw:isPass()?Math.PI:0;
   gallery.tilt=.1;gallery.distance=1;
  }
  document.body.classList.toggle('gallery',on);
@@ -8664,23 +8849,30 @@ function auroraView(){
  framing();
 }
 function watch(){
+ if(mountainView)setGallery(false);
  if(!gallery.active)setGallery(true);
- auroraView();
+ if(gallery.active)auroraView();
 }
 $('watch').onclick=watch;
 $('aurora').onclick=auroraView;
 function frameGallery(){
  if(gallery.aurora){
   const a=gallery.pan;
-  camera.position.set(4,1.72,-71);
+  if(mountainView)camera.position.set(164,10.5,107.5);
+  else if(inValley())camera.position.set(96,8.7,68);
+  else camera.position.set(4,1.72,-71);
   camera.lookAt(camera.position.x+Math.sin(a),camera.position.y+Math.tan(gallery.pitch),camera.position.z+Math.cos(a));
   return;
  }
  const p=vehicle.root.position, a=gallery.angle;
  const d=Math.max(7.55,7.25/camera.aspect)*gallery.distance;
  const x=p.x+Math.sin(a)*d,z=p.z+Math.cos(a)*d;
- camera.position.set(x,Math.max(height(x,z)+.42,p.y+.68+gallery.tilt*d),z);
- Pass.fitCamera(camera.position);
+ camera.position.set(x,p.y+.68+gallery.tilt*d,z);
+ if(inValley())valley.fitCamera(camera.position,p);
+ else{
+  camera.position.y=Math.max(height(x,z)+.42,camera.position.y);
+  Pass.fitCamera(camera.position);
+ }
  camera.lookAt(p.x,p.y+.68,p.z);
 }
 function zoom(factor){
@@ -8752,7 +8944,7 @@ function framing(){
   return;
  }
  const portrait=verticalCover();
- const coverFov=portrait?(innerHeight<640?58:70):(isPass()?49:42);
+ const coverFov=portrait?(innerHeight<640?58:70):(isPass()||isValley()?49:42);
  camera.fov=driving?(aspect<.75?65:53):coverFov;
  camera.updateProjectionMatrix();
  if(!driving){
@@ -8767,7 +8959,8 @@ function framing(){
 function resize(){
  framing();
  const native=devicePixelRatio||1;
- const limit=Math.sqrt(4800000/(innerWidth*innerHeight));
+ const pixels=(isValley()||mountainView)&&mobile?1250000:4800000;
+ const limit=Math.sqrt(pixels/(innerWidth*innerHeight));
  const dpr=quality==='ultra'?Math.min(3,native,limit):Math.min(native,ratio,limit);
  renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight,false);
 }
@@ -8776,10 +8969,19 @@ function qualityRefresh(){
  ratio=quality==='low'?.86:quality==='high'?1.65:(mobile?1.36:1.22);
  detailLevel.value=quality==='low'?0:quality==='ultra'?2:1;
  snowGeo.setDrawRange(0,quality==='low'?Math.floor(flakes*.50):flakes);
+ if(foreground){
+  const geo=foreground.points.geometry;
+  geo.setDrawRange(0,Math.floor(geo.attributes.position.count*(quality==='low'?.5:1)));
+ }
  resize();
  $('quality').textContent='画质：'+({ultra:'写实',auto:'自动',low:'流畅',high:'精细'}[quality]);
 }
-$('quality').addEventListener('click',()=>{quality=({ultra:'auto',auto:'low',low:'high',high:'ultra'}[quality]);try{localStorage.setItem('polar-quality',quality);}catch{}qualityRefresh();});
+$('quality').addEventListener('click',()=>{
+ quality=({ultra:'auto',auto:'low',low:'high',high:'ultra'}[quality]);
+ customQuality=true;
+ try{localStorage.setItem('polar-quality',quality);}catch{}
+ qualityRefresh();
+});
 qualityRefresh();
 Lens.linearize(scene);
 function message(txt){$('toast').textContent=txt;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2300);}
@@ -8833,6 +9035,9 @@ function scan(auto){
   const notes=['已进入霜脊隧道','已达坡顶 · 前方下坡','出洞后向左缓转，上冰峡大桥','沿桥驶向山顶站','雪山穿越完成 · '+raceTime(state.seconds)];
   message(notes[state.ids.length-1]);hud();return;
  }
+ if(isValley()){
+  message(res.finished?'冰河观测完成 · '+raceTime(state.seconds):'已观测 · '+b.name);hud();return;
+ }
  if(activeRoute.race){
   message(res.finished?Expedition.medal(state.seconds)+' · '+raceTime(state.seconds)+(state.best===state.seconds?' · 个人最佳':''):b.name+' · '+raceTime(state.seconds));
   hud();return;
@@ -8841,13 +9046,48 @@ function scan(auto){
 }
 function reset(){
  if(activeRoute.return&&state.ids.length>0&&getTarget()){message('车上有补给，请开回营地交付');return;}
- setPosition(camp.x,camp.z,startHeading());clearInput();storeSave();message('已返回营地，任务进度保留');hud();
+ returnToStart();clearInput();storeSave();message('已返回营地，任务进度保留');hud();
 }
-function goSnow(){ if(!driving)enter(); const vx=0,vz=-295; if(Math.hypot(car.position.x-vx,car.position.z-vz)<6){setPosition(camp.x,camp.z,startHeading());clearInput();storeSave();message('已回到营地');hud();return;} setPosition(vx,vz,0);clearInput();storeSave();message(window.__polarTerrain?'已到雪山观景点 · 正前方就是雪山河谷':'已到雪山观景点 · 地形还在加载，加载完正前方就能看到');hud(); }
+// A view inside Frost Peaks is independent of the current route. Keep the
+// car and the mission clock parked until the driver chooses to switch.
+function updateSnowTools(){
+ const pending=mountainView&&!valley;
+ $('drive-valley').hidden=!mountainView;
+ $('drive-valley').disabled=pending&&!valleyError;
+ $('drive-valley').textContent=pending?(valleyError?'重试加载':'加载中…'):'冰河驾驶';
+ $('aurora').hidden=mountainView;
+ $('capture').disabled=pending;
+ $('snow-status').hidden=!pending;
+ $('snow-status').classList.toggle('failed',!!valleyError);
+ if(pending){
+  loading.hidden=true;
+  $('snow-status').textContent=valleyError||$('terrain-loading').textContent;
+ }
+ $('photo-hint').hidden=pending;
+ $('photo-hint').textContent=mountainView?'雪山河谷 · Vision PCG　拖动环视':photoHint;
+}
+function goSnow(){
+ if(gallery.active)return;
+ setGallery(true);
+ if(!gallery.active)return;
+ mountainView=true;
+ gallery.aurora=true;gallery.pan=-1.92;gallery.pitch=.265;gallery.fov=65;
+ syncWorld();updateSnowTools();resize();
+ if(!valley)prepareValley();
+}
+$('drive-valley').onclick=()=>{
+ if(!valley){prepareValley();return;}
+ setGallery(false);
+ if(!isValley()){
+  if(driving)showMenu();
+  selectRoute('valley');
+ }
+ if(!driving)enter();
+};
 function replay(){
  if(getTarget()&&!activeRoute.race)return;
  state=normalize(activeRoute,{best:state.best});saveAge=0;
- setPosition(camp.x,camp.z,startHeading());clearInput();updateStopVisuals();storeSave();hud();message('新任务已开始 · 最佳用时保留');
+ returnToStart();clearInput();updateStopVisuals();storeSave();hud();message('新任务已开始 · 最佳用时保留');
  $('forward-focus').focus({preventScroll:true});
 }
 function showMenu(){
@@ -8857,7 +9097,9 @@ function showMenu(){
 }
 function cameraMode(){if(!driving)return;mode=(mode+1)%3;message(['跟车镜头','低空镜头','高位镜头'][mode]);}
 function enter(){
- if(driving)return;driving=true;framing();updateStopVisuals();camInit=true;document.body.classList.add('driving');$('cover').hidden=true;$('hud').hidden=false;
+ if(driving||gallery.active)return;
+ if(isValley()&&!valley){prepareValley();return;}
+ driving=true;framing();updateStopVisuals();camInit=true;document.body.classList.add('driving');$('cover').hidden=true;$('hud').hidden=false;
  last=performance.now();audioStart();setVolume();rebuildMap();hud();message(getTarget()?activeRoute.intro:'任务已完成，可自由驾驶或再玩一局');
 }
 $('enter').addEventListener('click',enter);$('cam').addEventListener('click',cameraMode);$('scan').addEventListener('click',scan);$('reset').addEventListener('click',reset);$('snow-hud').addEventListener('click',goSnow);$('snow-cover').addEventListener('click',goSnow);$('replay').addEventListener('click',replay);$('menu').addEventListener('click',showMenu);
@@ -8897,14 +9139,15 @@ canvas.addEventListener('webglcontextrestored',()=>{
  running=true;setVolume();$('error').hidden=true;
 });
 function mapXY(x,z){
+ if(isValley())return [50+(x-128)*.41,5+z*.4];
  if(isPass())return [clamp(68-(x-7)*.78,7,93),clamp(104-(z-camp.z)*.18,7,105)];
  return [6+(x+169)/338*88,clamp(8+(z+305)/450*96,7,105)];
 }
 const mapPins=new Map();
 function rebuildMap(){
- const points=[camp,...activeRoute.stops.filter(b=>b.id!==camp.id)];
+ const points=[activeRoute.start||camp,...activeRoute.stops.filter(b=>b.id!==camp.id)];
  $('map-pins').replaceChildren();mapPins.clear();
- const path=isPass()?Array.from({length:53},(_,i)=>{
+ const path=isValley()?FrostRiver.trail:isPass()?Array.from({length:53},(_,i)=>{
   const z=camp.z+i*10;return {x:Pass.center(z),z};
  }):points;
  $('map-trail').setAttribute('d',path.map((p,i)=>(i?'L':'M')+mapXY(p.x,p.z).join(' ')).join(' ')+(activeRoute.return?'Z':''));
@@ -8926,6 +9169,9 @@ function hud(){
  $('mission').textContent=target?target.name:'任务完成';
  $('range').textContent=target?(dist(target)<=target.radius?(activeRoute.stop&&Math.abs(speed)>1.8?'已到达 · 先刹停':'已到达 · 点「'+verb+'」'):Math.round(dist(target))+' 米 · '+verb):'可以继续自由驾驶';
  $('scan').hidden=!!activeRoute.auto||!target;
+ if(isValley()){
+  $('range').textContent=target?Math.max(0,Math.round(target.distance-riverPose.distance))+' 米 · 自动观测':'冰河观测完成';
+ }
  if(isPass()){
   if(target)$('range').textContent=Math.round(Math.abs(car.position.z-target.z))+' 米 · 自动打卡';
   $('replay').hidden=!!target;
@@ -8941,7 +9187,7 @@ function hud(){
 }
 function projectTarget(){
  const b=getTarget(), tag=$('reticle');
- if(!b){tag.hidden=true;return;}
+ if(!b||isValley()){tag.hidden=true;return;}
  tag.hidden=false;
  const pos=cf.set(b.x,height(b.x,b.z)+(isPass()?1.9:activeRoute.race?10.8:6),b.z); const view=follow.copy(pos).sub(camera.position).dot(camera.getWorldDirection(aim));
  // The tunnel is its own guide. Keep the vanishing point clear
@@ -8954,10 +9200,44 @@ function projectTarget(){
  tag.style.transform='translate('+px+'px,'+py+'px) translate(-50%,-50%)';
  $('mark').textContent=(view<0?'回转 · ':'')+Math.round(dist(b))+' m';
 }
+function riverRotation(object,angle,lean=0){
+ const pitch=Math.atan(.025*Math.cos(angle)),roll=Math.atan(.025*Math.sin(angle));
+ object.rotation.set(pitch,angle,roll+lean,'YXZ');
+}
+function parkOnRiver(){
+ const p=overlook;
+ vehicle.root.position.set(p.x,p.y,p.z);
+ riverRotation(vehicle.root,p.yaw+2.42+.1*Math.sin(elapsed*.23));
+}
+function driveRiver(dt,steer){
+ // Follow the channel lengthwise. Steering shifts the line on the ice.
+ speed=Math.min(19,speed);
+ const prev=riverPose;
+ riverPose=FrostRiver.advance(prev,speed*dt,steer);
+ if((riverPose.distance===0&&speed<0)||(riverPose.distance===FrostRiver.length&&speed>0))speed=0;
+ const p=riverPose;
+ const drift=(prev.offset-p.offset)/Math.max(.05,Math.abs(speed*dt));
+ const target=p.yaw+Math.atan(drift)*Math.sign(speed)*.63;
+ yaw+=(target-yaw)*(camInit?1:1-Math.exp(-dt*13));
+ car.position.set(p.x,p.y,p.z);
+ riverRotation(car,yaw,-steer*speed*.0011);
+}
+function riverCamera(dt){
+ const p=riverPose,back=mode===1?6.7:mode===2?13:8.7;
+ const point=FrostRiver.sample(p.distance-back,p.offset*.74);
+ const extra=Math.max(0,back-p.distance);
+ dest.set(point.x+Math.sin(point.yaw)*extra,point.y+(mode===1?1.93:mode===2?10:3.28),
+  point.z+Math.cos(point.yaw)*extra);
+ camera.position.lerp(dest,camInit?1:1-Math.exp(-dt*12));
+ camInit=false;
+ valley.fitCamera(camera.position,p);
+ camera.lookAt(p.x+(p.x-dest.x)*.72,p.y+1.23,p.z+(p.z-dest.z)*.72);
+}
 function tick(ms){
  requestAnimationFrame(tick);
  const realDt=Math.max(.001,(ms-last)/1000),dt=Math.min(.12,realDt);last=ms;
  if(!running||document.hidden)return;
+ if((mountainView&&!valley)||(valleyPending&&isValley()))return;
  frameEMA=frameEMA*.94+dt*.06;perfAge+=dt;
  if(quality==='auto'&&perfAge>3&&frameEMA>.053&&ratio>.69&&!gallery.active){ratio=Math.max(.68,ratio-.12);resize();perfAge=0;}
  elapsed+=dt;time.value=stationClock.value=elapsed;
@@ -8967,43 +9247,49 @@ function tick(ms){
   if(state.ids.length<activeRoute.stops.length){state.seconds+=realDt;saveAge+=realDt;if(saveAge>=4){storeSave();saveAge=0;}}
   const throttle=active('forward')?1:0,brake=active('back')?1:0,steer=(active('left')?1:0)-(active('right')?1:0);
   const was=speed;
-  const fromX=car.position.x,fromZ=car.position.z,fromY=car.position.y;
+  const p=car.position,fromX=p.x,fromZ=p.z,fromY=p.y;
   speed=clamp(speed+dt*(throttle*13-brake*(speed>1?28:8)),-8,30);
   if(!throttle&&!brake)speed*=Math.exp(-dt*.83);
   if(throttle&&brake)speed*=Math.exp(-dt*5);
-  yaw+=steer*dt*1.56*clamp(Math.abs(speed)/7,.15,1)*(speed<0?-1:1);
-  const x=car.position.x-Math.sin(yaw)*speed*dt,z=car.position.z-Math.cos(yaw)*speed*dt;
-  const drivePoint=Pass.confine(x,z,yaw);
-  if(drivePoint&&Math.abs(x)<169&&z>-305&&!obstacles.some(o=>Math.hypot(o.x-x,o.z-z)<o.r)){
-   car.position.x=drivePoint.x;car.position.z=drivePoint.z;
-   if(drivePoint.contact)speed*=Math.exp(-dt*1.05);
-  }else{
-    if(Math.abs(was)>8&&sim>2){message(z>44?'靠近护栏 · 沿路面行驶':'碰到冰脊 · 倒车绕开');sim=0;}
-    speed*=.25;
+  if(isValley())driveRiver(dt,steer);
+  else{
+   yaw+=steer*dt*1.56*clamp(Math.abs(speed)/7,.15,1)*(speed<0?-1:1);
+   const x=car.position.x-Math.sin(yaw)*speed*dt,z=car.position.z-Math.cos(yaw)*speed*dt;
+   const drivePoint=Pass.confine(x,z,yaw);
+   if(drivePoint&&Math.abs(x)<169&&z>-305&&!obstacles.some(o=>Math.hypot(o.x-x,o.z-z)<o.r)){
+    car.position.x=drivePoint.x;car.position.z=drivePoint.z;
+    if(drivePoint.contact)speed*=Math.exp(-dt*1.05);
+   }else{
+     if(Math.abs(was)>8&&sim>2){message(z>44?'靠近护栏 · 沿路面行驶':'碰到冰脊 · 倒车绕开');sim=0;}
+     speed*=.25;
+   }
+   sim+=dt;car.position.y=height(car.position.x,car.position.z);
+   const dx=Math.sin(yaw)*2,dz=Math.cos(yaw)*2;
+   const pitch=clamp(Math.atan2(height(p.x-dx,p.z-dz)-height(p.x+dx,p.z+dz),4),-.42,.42);
+   const roll=clamp(Math.atan2(height(p.x+dz,p.z-dx)-height(p.x-dz,p.z+dx),4),-.32,.32);
+   car.rotation.set(pitch,yaw,roll+steer*clamp(speed*.0012,-.035,.035),'YXZ');
   }
-  sim+=dt;car.position.y=height(car.position.x,car.position.z);
-  const dx=Math.sin(yaw)*2,dz=Math.cos(yaw)*2,p=car.position;
-  const pitch=clamp(Math.atan2(height(p.x-dx,p.z-dz)-height(p.x+dx,p.z+dz),4),-.42,.42);
-  const roll=clamp(Math.atan2(height(p.x+dz,p.z-dx)-height(p.x-dz,p.z+dx),4),-.32,.32);
-  car.rotation.set(pitch,yaw,roll+steer*clamp(speed*.0012,-.035,.035),'YXZ');
   vehicle.root.position.copy(car.position);
   vehicle.root.rotation.copy(car.rotation);
   vehicle.update(dt,speed,steer,brake);
-  const beh=mode===1?6.7:mode===2?14:8.7,elev=mode===1?1.93:mode===2?12:3.28;
-  const road=Pass.blend(19,42,p.z);
-  const arm=beh+road*Math.min(1.1,Math.abs(speed)*.034);
-  const lookZ=p.z-Math.cos(yaw)*10;
-  dest.set(p.x+Math.sin(yaw)*arm,p.y+elev,p.z+Math.cos(yaw)*arm);
-  // Translate the camera with the chassis first. Damp the arm separately
-  // so speed and grades never force the lens into the crest or the ceiling.
-  camera.position.x+=(p.x-fromX)*road;
-  camera.position.y+=(p.y-fromY)*road;
-  camera.position.z+=(p.z-fromZ)*road;
-  dest.y+=road*(Pass.level(dest.z)-Pass.level(p.z));
-  Pass.fitCamera(dest);
-  camera.position.lerp(dest,camInit?1:1-Math.exp(-dt*(5+road*3.5)));camInit=false;
-  Pass.fitCamera(camera.position);
-  camera.lookAt(p.x-Math.sin(yaw)*10,p.y+1.23+road*(Pass.level(lookZ)-Pass.level(p.z)),lookZ);
+  if(isValley())riverCamera(dt);
+  else{
+   const beh=mode===1?6.7:mode===2?14:8.7,elev=mode===1?1.93:mode===2?12:3.28;
+   const road=Pass.blend(19,42,p.z);
+   const arm=beh+road*Math.min(1.1,Math.abs(speed)*.034);
+   const lookZ=p.z-Math.cos(yaw)*10;
+   dest.set(p.x+Math.sin(yaw)*arm,p.y+elev,p.z+Math.cos(yaw)*arm);
+   // Translate the camera with the chassis first. Damp the arm separately
+   // so speed and grades never force the lens into the crest or the ceiling.
+   camera.position.x+=(p.x-fromX)*road;
+   camera.position.y+=(p.y-fromY)*road;
+   camera.position.z+=(p.z-fromZ)*road;
+   dest.y+=road*(Pass.level(dest.z)-Pass.level(p.z));
+   Pass.fitCamera(dest);
+   camera.position.lerp(dest,camInit?1:1-Math.exp(-dt*(5+road*3.5)));camInit=false;
+   Pass.fitCamera(camera.position);
+   camera.lookAt(p.x-Math.sin(yaw)*10,p.y+1.23+road*(Pass.level(lookZ)-Pass.level(p.z)),lookZ);
+  }
   if(audio&&osc){osc.frequency.setTargetAtTime(35+Math.abs(speed)*2+(throttle?8:0),audio.currentTime,.07);tone.frequency.setTargetAtTime(155+Math.abs(speed)*7,audio.currentTime,.12);}
   if(elapsed-lastHud>.10){hud();lastHud=elapsed;}
   if(activeRoute.auto){
@@ -9014,26 +9300,38 @@ function tick(ms){
  }else{
   const portrait=verticalCover();
   const distance=Math.max(portrait?5.9:6.9,5.22/((portrait?.86:.48)*camera.aspect*2*Math.tan(camera.fov*Math.PI/360)));
-  const y=height(camp.x,camp.z);
-  vehicle.root.position.set(camp.x,y,camp.z);
-  vehicle.root.rotation.set(0,2.419+.108*Math.sin(elapsed*.23)+(isPass()?Math.PI:0),0,'YXZ');
-  vehicle.update(dt,0,0,false);
-  camera.position.set(camp.x,y+.68+distance*(portrait?.055:isPass()?.038:.095),camp.z+(isPass()?-distance:distance));
-  camera.lookAt(camp.x,y+.68,camp.z);
+  if(inValley()){
+   parkOnRiver();
+   vehicle.update(dt,0,0,false);
+   const p=overlook;
+   camera.position.set(p.x+Math.sin(p.yaw)*distance,p.y+.68+distance*.043,p.z+Math.cos(p.yaw)*distance);
+   valley.fitCamera(camera.position,p);
+   camera.lookAt(p.x,p.y+.68,p.z);
+  }
+  else{
+   const y=height(camp.x,camp.z);
+   vehicle.root.position.set(camp.x,y,camp.z);
+   vehicle.root.rotation.set(0,2.419+.108*Math.sin(elapsed*.23)+(isPass()?Math.PI:0),0,'YXZ');
+   vehicle.update(dt,0,0,false);
+   camera.position.set(camp.x,y+.68+distance*(portrait?.055:isPass()?.038:.095),camp.z+(isPass()?-distance:distance));
+   camera.lookAt(camp.x,y+.68,camp.z);
+  }
  }
  scanAge+=dt;
  const uniforms=ice.material.uniforms;
  uniforms.scanTime.value=scanAge;
- uniforms.carPos.value.copy(vehicle.root.position);
+ if(mountainView)uniforms.carPos.value.set(-1000,0,-1000);
+ else uniforms.carPos.value.copy(vehicle.root.position);
  const heading=vehicle.root.rotation.y;
  uniforms.heading.value.set(-Math.sin(heading),-Math.cos(heading));
  for(const b of activeRoute.stops){const m=visualStops[b.id];if(m&&!state.ids.includes(b.id)){m.ring.material.opacity=.30+.38*(.5+.5*Math.sin(elapsed*2.1));m.ring.scale.setScalar(1+.17*Math.sin(elapsed*2));}}
  sky.position.copy(camera.position);
- sky.material.uniforms.south.value=isPass()||gallery.aurora?-1:1;
+ sky.material.uniforms.south.value=isPass()||gallery.aurora||inValley()&&!driving?-1:1;
  NightSky.groundLight(elapsed,sky.material.uniforms.south.value,maps.nightLight.value);
- const inBore=mountainPass.update(camera);
+ const river=inValley();
+ const inBore=!river&&mountainPass.update(camera);
  const z=vehicle.root.position.z;
- const depth=gallery.aurora?0:Pass.inside(z);
+ const depth=gallery.aurora||river?0:Pass.inside(z);
  vapour.update(dt,vehicle.root,speed,depth,driving&&!gallery.active);
  if(echo&&driving)echo.gain.setTargetAtTime(.34*depth,audio.currentTime,.09);
  vehicle.setLighting(Pass.center(z),Pass.level(z),z,
@@ -9046,26 +9344,29 @@ function tick(ms){
  ceilingLight.intensity=(1.38+lightBand*1.43)*depth;
  // The far shore and sky remain visible through the opening. Only
  // suppress precipitation when the whole flake volume is underground.
- snow.visible=camera.position.z<Pass.IN+27||camera.position.z>Pass.OUT-27;
+ snow.visible=snowEnabled&&(river||camera.position.z<Pass.IN+27||camera.position.z>Pass.OUT-27);
+ if(foreground&&snow.visible){
+  foreground.points.visible=river||camera.position.z<Pass.IN||camera.position.z>Pass.OUT;
+  if(foreground.points.visible)foreground.update(camera,dt,elapsed);
+ }
  // Looking south through the tunnel, the north shore is fully occluded.
  northShore.visible=camera.position.z<Pass.IN+48||
   (inBore&&camera.getWorldDirection(aim).z<-.25);
- lake.visible=true;
+ if(river)valley.update(elapsed,quality,getTarget(),state.ids,driving&&!gallery.active);
 
  // Anchor the mirrored camera at the tyre contact plane. Use a local
  // tangent on the sloping road, a horizontal plane out on the lake.
  const budget=quality==='low'?0:quality==='ultra'?1584:quality==='high'||gallery.active?1056:ratio<.78?0:mobile?560:810;
- const onRoad=!gallery.aurora&&z>Pass.START-1&&Math.abs(vehicle.root.position.x-Pass.center(z))<Pass.width(z);
- const slope=onRoad ? .5*(Pass.level(z+1)-Pass.level(z-1)):0;
- const ground=gallery.aurora?-.2:vehicle.root.position.y;
+ const onRoad=!river&&!gallery.aurora&&z>Pass.START-1&&Math.abs(vehicle.root.position.x-Pass.center(z))<Pass.width(z);
+ const slope=river?-.025:onRoad?.5*(Pass.level(z+1)-Pass.level(z-1)):0;
+ const ground=river?FrostRiver.height(z):gallery.aurora?-.2:vehicle.root.position.y;
  // At steep elevations the lake is below the entire photo. Avoid drawing
  // a full second view of the mountain in an unused reflection buffer.
  const overhead=gallery.aurora&&gallery.pitch-camera.fov*Math.PI/360>.14;
- const live=(onRoad&&quality==='auto')||overhead?0:budget;
+ const live=(onRoad&&quality==='auto')||overhead?0:river?Math.min(budget,mobile?0:720):budget;
  sky.prepare(renderer);
- probe.update(scene,vehicle.root,snow,reflection.uniforms.mirrorOn,elapsed,quality==='ultra'&&!gallery.aurora,gallery.capture);
- reflection.render(renderer,scene,camera,lake,snow,ground,live,{slope,z,surfaces,full:quality==='ultra'});
- if(window.__polarTerrainUpdate)window.__polarTerrainUpdate(elapsed);
+ probe.update(scene,vehicle.root,snow,reflection.uniforms.mirrorOn,elapsed,quality==='ultra'&&!gallery.aurora&&!river,gallery.capture);
+ reflection.render(renderer,scene,camera,lake,snow,ground,live,{slope,z,surfaces:river?valley.rivers:surfaces,full:quality==='ultra'});
  lens.render(scene,camera,quality,depth);
  if(!loading.hidden)loading.hidden=true;
  if(gallery.capture)savePhoto();
@@ -9075,4 +9376,4 @@ textures.ready.then(()=>{
  requestAnimationFrame(tick);
 });
 })();
-</script><script type="module" src="./vision/terrain.js?v=6.5"></script><script type="module" src="./vision/snowfall.js?v=6.5"></script></body></html>
+</script></body></html>
