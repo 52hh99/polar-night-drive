@@ -1,5 +1,9 @@
 // 雪山河谷地形接入（Vision PCG 原版导出，种子 2829908337）
-// 地形放在驾驶区东侧的雪山带，不遮挡原有道路、冰湖与检查点玩法。
+// V6.5 挪位：此前地形放在东侧 x[148,442]、z[-318,-24]，大面积压在
+// 原地图地面（x[-390,390]、z[-390,775]）上面，用户实测反馈重叠。
+// 现在整体挪到原地图北侧之外：x[-147,147]、z[-714,-420]，与原地面
+// 北缘 z=-390 留30米间隔，不压道路、冰湖、营地与任何检查点
+// （最北检查点 z=-262）。「去看雪山」观景点在 (0,-295) 朝北正对地形。
 // geometry.bin 原文件约30MB，超过 GitHub 网页上传25MB上限，
 // 改为 gzip 压缩 + Base64 分成8个文本分片存放，页面端下载后
 // 解码、解压，逐字节还原原版二进制，再交给原加载器。
@@ -10,7 +14,7 @@
 // 并校验完整性。手机端在挂载前就从清单里去掉草/花/灌木层，
 // 不再先全量生成再隐藏，降低内存与 GPU 峰值。
 import { VisionPCG } from './VisionPCG.js';
-import { gunzip } from './inflate.js?v=6.4';
+import { gunzip } from './inflate.js?v=6.5';
 
 const note = document.getElementById('terrain-loading');
 const PARTS = Array.from({ length: 8 }, (_, i) => `world/geometry-${i + 1}.txt`);
@@ -214,14 +218,13 @@ async function loadTerrain() {
     geometry = null; // 释放30MB还原缓冲，加载器已持有自己的副本
   }
 
-  // 原包坐标：X/Z 均为 [0,256] 米。整体移到东侧并略放大，
-  // 河谷朝向驾驶区，山体作为东岸雪山带。
+  // 原包坐标：X/Z 均为 [0,256] 米，放大1.15倍后边长294.4米。
+  // rotation.y=π 时世界范围为 x[pos.x-294.4,pos.x]、z[pos.z-294.4,pos.z]。
+  // pos=(147,-420) => x[-147.4,147]、z[-714.4,-420]，在原地图北侧之外。
   if (env.world) {
-    env.world.position.set(148, -2, -318);
     env.world.scale.setScalar(1.15);
     env.world.rotation.y = Math.PI;
-    env.world.position.x = 148 + 256 * 1.15;
-    env.world.position.z = -318 + 256 * 1.15;
+    env.world.position.set(147, -2, -420);
   }
 
   // 原版地形约2240万三角面，草/花/灌木占大半。手机上隐藏这三层

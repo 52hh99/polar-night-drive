@@ -194,14 +194,14 @@ body, body * {
 <div id="terrain-loading" role="status" hidden>正在加载雪山河谷地形…</div>
 <div id="loading" role="status"><i aria-hidden="true"></i>正在准备冰原与极光</div>
 <header id="mast"><div class="badge"><i></i><span>POLAR<br><small>EXPEDITION</small></span></div><div class="mast-right"><span id="state">极地观测站 · 信号正常</span><button id="photo" aria-label="进入观景模式" title="观景 (P)">观景</button><button id="quality" aria-label="切换画质">画质：写实</button><button id="mute" aria-pressed="false" aria-label="切换音效">静音</button></div></header>
-<main id="cover"><div class="cover-copy"><div class="over"><i></i> <span>北纬 78° · 霜脊山口</span></div><h1>极夜勘探</h1><div class="en">P O L A R &nbsp; N I G H T</div><p>迈凯伦 <strong>720S</strong>　·　极光营地</p><div id="routes" role="group" aria-label="任务路线"><button data-route="pass">雪山隧道</button><button data-route="sprint">极光竞速</button><button data-route="classic">信标巡检</button><button data-route="ridge">山脊观测</button><button data-route="rescue">冰湖补给</button></div><p id="route-note"></p><div class="start-actions"><button id="enter"><span id="enter-label">进入冰原</span><b>启动引擎</b></button><button id="watch" title="在冰湖看极光 (G)"><svg width="21" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 17 6-7 4 4 5-5 5 8H1ZM2 9c5-7 9 2 16-6M2 6c5-7 9 2 16-5"/></svg>看极光</button><button id="snow-cover" title="一键去看雪山河谷">去看雪山</button></div><span id="save-note"></span></div><div class="cover-foot"><span>V6.4 / AURORA</span><span>实时 3D · 触屏 / 键盘</span></div></main>
+<main id="cover"><div class="cover-copy"><div class="over"><i></i> <span>北纬 78° · 霜脊山口</span></div><h1>极夜勘探</h1><div class="en">P O L A R &nbsp; N I G H T</div><p>迈凯伦 <strong>720S</strong>　·　极光营地</p><div id="routes" role="group" aria-label="任务路线"><button data-route="pass">雪山隧道</button><button data-route="sprint">极光竞速</button><button data-route="classic">信标巡检</button><button data-route="ridge">山脊观测</button><button data-route="rescue">冰湖补给</button></div><p id="route-note"></p><div class="start-actions"><button id="enter"><span id="enter-label">进入冰原</span><b>启动引擎</b></button><button id="watch" title="在冰湖看极光 (G)"><svg width="21" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 17 6-7 4 4 5-5 5 8H1ZM2 9c5-7 9 2 16-6M2 6c5-7 9 2 16-5"/></svg>看极光</button><button id="snow-cover" title="一键去看雪山河谷">去看雪山</button></div><span id="save-note"></span></div><div class="cover-foot"><span>V6.5 / AURORA</span><span>实时 3D · 触屏 / 键盘</span></div></main>
 <section id="hud" hidden aria-label="驾驶仪表">
 <div class="brief"><div class="over"><i></i><span id="route-name">勘探任务</span></div><b id="mission">寻找冰原信标</b><span id="range">正在定位</span><span id="clock">用时 00:00</span></div>
 <svg id="nav-map" viewBox="0 0 100 112" role="img" aria-label="任务小地图"><rect x="1" y="1" width="98" height="110" rx="10"/><path id="map-trail"/><g id="map-pins"></g><circle id="map-car" r="3.7"/></svg><div id="reticle"><span></span><b id="mark"></b></div>
 <div class="hud-bottom"><div class="controls left"><button data-key="left" aria-label="左转">◀</button><button data-key="right" aria-label="右转">▶</button></div>
 <div class="telemetry"><div class="meter"><strong id="speed">00</strong><small>KM/H</small></div><span id="count">信标 0 / 3</span></div>
 <div class="controls right"><button data-key="back" aria-label="刹车或倒车">刹车</button><button data-key="forward" id="forward-focus" class="go" aria-label="加速">油门</button></div></div>
-<div class="actions"><button id="menu" aria-label="保存并返回路线菜单">路线</button><button id="cam" aria-label="切换驾驶镜头">镜头</button><button id="scan">扫描</button><button id="reset">回营</button><button id="snow-hud" aria-label="一键去看雪山河谷">去看雪山</button><button id="replay" hidden>再玩一局</button></div>
+<div class="actions"><button id="menu" aria-label="保存并返回路线菜单">路线</button><button id="cam" aria-label="切换驾驶镜头">镜头</button><button id="scan">扫描</button><button id="reset">回营</button><button id="snow-hud" aria-label="一键去看雪山河谷">去看雪山</button><button id="snowfall-toggle" aria-label="开关飘雪特效" aria-pressed="true">飘雪：开</button><button id="replay" hidden>再玩一局</button></div>
 <div class="keytips">WASD / 方向键 驾驶　 E 扫描　 C 镜头　 P 观景</div><div id="toast" role="status" aria-live="polite"></div></section>
 <aside id="photo-tools" hidden aria-label="观景模式">
  <span id="photo-hint">拖动环视 · 滚轮或双指缩放 · 轻点隐藏工具</span>
@@ -8843,7 +8843,7 @@ function reset(){
  if(activeRoute.return&&state.ids.length>0&&getTarget()){message('车上有补给，请开回营地交付');return;}
  setPosition(camp.x,camp.z,startHeading());clearInput();storeSave();message('已返回营地，任务进度保留');hud();
 }
-function goSnow(){ if(!driving)enter(); const vx=55,vz=-171; if(Math.hypot(car.position.x-vx,car.position.z-vz)<6){setPosition(camp.x,camp.z,startHeading());clearInput();storeSave();message('已回到营地');hud();return;} setPosition(vx,vz,-Math.PI/2);clearInput();storeSave();message(window.__polarTerrain?'已到雪山观景点 · 正前方就是雪山河谷':'已到雪山观景点 · 地形还在加载，加载完正前方就能看到');hud(); }
+function goSnow(){ if(!driving)enter(); const vx=0,vz=-295; if(Math.hypot(car.position.x-vx,car.position.z-vz)<6){setPosition(camp.x,camp.z,startHeading());clearInput();storeSave();message('已回到营地');hud();return;} setPosition(vx,vz,0);clearInput();storeSave();message(window.__polarTerrain?'已到雪山观景点 · 正前方就是雪山河谷':'已到雪山观景点 · 地形还在加载，加载完正前方就能看到');hud(); }
 function replay(){
  if(getTarget()&&!activeRoute.race)return;
  state=normalize(activeRoute,{best:state.best});saveAge=0;
@@ -9075,4 +9075,4 @@ textures.ready.then(()=>{
  requestAnimationFrame(tick);
 });
 })();
-</script><script type="module" src="./vision/terrain.js?v=6.4"></script></body></html>
+</script><script type="module" src="./vision/terrain.js?v=6.5"></script><script type="module" src="./vision/snowfall.js?v=6.5"></script></body></html>
